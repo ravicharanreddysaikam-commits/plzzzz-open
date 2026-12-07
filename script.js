@@ -84,18 +84,12 @@ $('#zoomBtn').addEventListener('click', () => {
 
   // 3. Highlight Tamil Nadu
   setTimeout(() => {
-    stage.classList.add('show-tn');
-    label.textContent = 'TAMIL NADU';
-    status.textContent = 'A little location, a beautiful beginning.';
+    journey.classList.add("show-tn");
+}, 5200);
 
-  }, 5200);
-
-  // 4. Zoom into Tamil Nadu
-  setTimeout(() => {
-    stage.classList.add('zoom-tn');
-    label.textContent = 'THE STORY BEGINS HERE';
-
-  }, 7200);
+setTimeout(() => {
+    journey.classList.add("zoom-tn");
+}, 10000);
 
   // 5. Birth screen
   setTimeout(() => {
