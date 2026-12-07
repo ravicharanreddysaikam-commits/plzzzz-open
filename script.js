@@ -3,8 +3,7 @@ async function loadIndiaMap() {
   const mount = $('#indiaMapGraphic');
 
   try {
-    const response = await fetch('assets/india-states.svg');
-
+   const response = await fetch('assets/maps/india.svg');
     if (!response.ok) {
       throw new Error('India SVG could not be loaded');
     }
