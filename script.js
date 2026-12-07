@@ -300,3 +300,54 @@ let audio=null,playing=false;$('#soundToggle').addEventListener('click',async()=
 // Build a quiet field of stars without external libraries.
 const starRoot=$('#stars');for(let i=0;i<75;i++){let s=document.createElement('i');s.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;width:${Math.random()<.15?3:1}px;height:${Math.random()<.15?3:1}px;border-radius:50%;background:#fff;opacity:${.15+Math.random()*.65};animation:twinkle ${2+Math.random()*5}s ease-in-out infinite alternate`;starRoot.append(s)}
 const style=document.createElement('style');style.textContent='@keyframes twinkle{to{opacity:.08;transform:scale(.5)}}';document.head.append(style);
+async function loadAccurateIndiaMap() {
+    const graphic = document.getElementById("indiaMapGraphic");
+    const map = document.getElementById("indiaMap");
+    const pin = map?.querySelector(".tn-pin");
+
+    if (!graphic || !map || !pin) return;
+
+    try {
+        const response = await fetch("assets/maps/india.svg");
+
+        if (!response.ok) {
+            throw new Error("India SVG could not be loaded");
+        }
+
+        const svgText = await response.text();
+        graphic.innerHTML = svgText;
+
+        const svg = graphic.querySelector("svg");
+        const tamilNadu = svg?.querySelector("#IN-TN");
+
+        if (!svg || !tamilNadu) {
+            throw new Error("Tamil Nadu path not found");
+        }
+
+        function positionTamilNaduPin() {
+            const bounds = tamilNadu.getBBox();
+
+            const center = new DOMPoint(
+                bounds.x + bounds.width / 2,
+                bounds.y + bounds.height / 2
+            );
+
+            const screenPoint = center.matrixTransform(
+                tamilNadu.getScreenCTM()
+            );
+
+            const mapRect = map.getBoundingClientRect();
+
+            pin.style.left = `${screenPoint.x - mapRect.left}px`;
+            pin.style.top = `${screenPoint.y - mapRect.top}px`;
+        }
+
+        requestAnimationFrame(positionTamilNaduPin);
+        window.addEventListener("resize", positionTamilNaduPin);
+
+    } catch (error) {
+        console.error("India map error:", error);
+    }
+}
+
+loadAccurateIndiaMap();
