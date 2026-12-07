@@ -1,4 +1,53 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+async function loadIndiaMap() {
+  const mount = $('#indiaMapGraphic');
+
+  try {
+    const response = await fetch('assets/india-states.svg');
+
+    if (!response.ok) {
+      throw new Error('India SVG could not be loaded');
+    }
+
+    const svgText = await response.text();
+    const parsed = new DOMParser().parseFromString(
+      svgText,
+      'image/svg+xml'
+    );
+
+    const svg = parsed.querySelector('svg');
+
+    if (!svg) throw new Error('Invalid SVG map');
+
+    mount.replaceChildren(document.importNode(svg, true));
+
+    const regions = mount.querySelectorAll('path, polygon');
+
+    regions.forEach(shape => {
+      const title = (
+        shape.querySelector('title')?.textContent ||
+        shape.getAttribute('id') ||
+        shape.getAttribute('data-name') ||
+        ''
+      ).trim().toLowerCase();
+
+      if (title === 'tamil nadu') {
+        shape.classList.add('tn-highlight');
+      } else {
+        shape.classList.add('state-shape');
+      }
+    });
+
+    if (!mount.querySelector('.tn-highlight')) {
+      throw new Error('Tamil Nadu shape not found in SVG');
+    }
+
+  } catch (error) {
+    console.error('India map loading error:', error);
+  }
+}
+
+loadIndiaMap();
 const scenes=$$('.scene');function go(id){scenes.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});}
 
 $('#beginBtn').addEventListener('click', () => go('journey'));
