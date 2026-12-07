@@ -127,7 +127,7 @@ $('#cutBtn').addEventListener('click', () => {
         x, y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        life: 70,
+        life: 700,
         color
       });
     }
@@ -157,7 +157,7 @@ $('#cutBtn').addEventListener('click', () => {
 
     particles.forEach((p, i) => {
       p.life--;
-      ctx.globalAlpha = Math.max(0, p.life / 100);
+      ctx.globalAlpha = Math.max(0, p.life / 1000);
       ctx.fillStyle = p.color;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
@@ -212,7 +212,7 @@ $('#cutBtn').addEventListener('click', () => {
             y: height * .48 - portraitHeight / 2 + y,
             color: `rgb(${r},${g},${b})`,
             size: 1.7,
-            life: 100
+            life: 1000
           });
         }
       }
