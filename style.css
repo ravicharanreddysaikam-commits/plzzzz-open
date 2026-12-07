@@ -258,3 +258,41 @@
 #cake.celebration-on #celebrationCanvas {
   opacity: 1;
 }
+/* ACCURATE INDIA MAP WITH STATE BOUNDARIES */
+
+#indiaMapGraphic {
+  width: 100%;
+  height: 100%;
+}
+
+#indiaMapGraphic svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#indiaMapGraphic .state-shape {
+  fill: #172d49 !important;
+  stroke: #e8d39c !important;
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px #d9bd8055);
+}
+
+#indiaMapGraphic .tn-highlight {
+  fill: #e8ad55 !important;
+  stroke: #fff0bd !important;
+  stroke-width: 2.5px;
+  opacity: 0;
+  filter: drop-shadow(0 0 12px #ffb84c);
+  transition: opacity 1.2s ease;
+}
+
+#cosmosStage.show-tn .tn-highlight {
+  opacity: 1;
+}
+
+#cosmosStage.zoom-tn .tn-highlight {
+  opacity: 1;
+  filter: drop-shadow(0 0 25px #ffcc64);
+}
