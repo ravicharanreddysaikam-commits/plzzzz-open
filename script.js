@@ -293,13 +293,3 @@ async function loadIndiaMap() {
 }
 
 loadIndiaMap();
-
-
-/* India state colours */
-#indiaMapGraphic svg .state-shape {
-    fill: #101b35 !important;
-    stroke: #d8b66a !important;
-    stroke-width: 1.2px;
-}
-
-}
