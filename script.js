@@ -300,7 +300,8 @@ let audio=null,playing=false;$('#soundToggle').addEventListener('click',async()=
 // Build a quiet field of stars without external libraries.
 const starRoot=$('#stars');for(let i=0;i<75;i++){let s=document.createElement('i');s.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;width:${Math.random()<.15?3:1}px;height:${Math.random()<.15?3:1}px;border-radius:50%;background:#fff;opacity:${.15+Math.random()*.65};animation:twinkle ${2+Math.random()*5}s ease-in-out infinite alternate`;starRoot.append(s)}
 const style=document.createElement('style');style.textContent='@keyframes twinkle{to{opacity:.08;transform:scale(.5)}}';document.head.append(style);
-async function loadAccurateIndiaMap() {
+
+async function loadIndiaMap() {
     const graphic = document.getElementById("indiaMapGraphic");
     const map = document.getElementById("indiaMap");
     const pin = map?.querySelector(".tn-pin");
@@ -309,45 +310,50 @@ async function loadAccurateIndiaMap() {
 
     try {
         const response = await fetch("assets/maps/india.svg");
-
-        if (!response.ok) {
-            throw new Error("India SVG could not be loaded");
-        }
+        if (!response.ok) throw new Error("SVG not found");
 
         const svgText = await response.text();
-        graphic.innerHTML = svgText;
+        const parsed = new DOMParser().parseFromString(
+            svgText, "image/svg+xml"
+        );
 
-        const svg = graphic.querySelector("svg");
-        const tamilNadu = svg?.querySelector("#IN-TN");
+        const svg = parsed.documentElement;
 
-        if (!svg || !tamilNadu) {
-            throw new Error("Tamil Nadu path not found");
+        if (svg.tagName.toLowerCase() !== "svg") {
+            throw new Error("Invalid SVG");
         }
 
-        function positionTamilNaduPin() {
-            const bounds = tamilNadu.getBBox();
+        graphic.replaceChildren(document.importNode(svg, true));
 
-            const center = new DOMPoint(
+        const tn = graphic.querySelector("#IN-TN");
+        if (!tn) throw new Error("Tamil Nadu path missing");
+
+        graphic.querySelectorAll("svg path").forEach(path => {
+            path.classList.toggle("tn-highlight", path.id === "IN-TN");
+            path.classList.toggle("state-shape", path.id !== "IN-TN");
+        });
+
+        function placePin() {
+            const rect = map.getBoundingClientRect();
+            const bounds = tn.getBBox();
+            const point = new DOMPoint(
                 bounds.x + bounds.width / 2,
                 bounds.y + bounds.height / 2
-            );
+            ).matrixTransform(tn.getScreenCTM());
 
-            const screenPoint = center.matrixTransform(
-                tamilNadu.getScreenCTM()
-            );
-
-            const mapRect = map.getBoundingClientRect();
-
-            pin.style.left = `${screenPoint.x - mapRect.left}px`;
-            pin.style.top = `${screenPoint.y - mapRect.top}px`;
+            pin.style.left = `${point.x - rect.left}px`;
+            pin.style.top = `${point.y - rect.top}px`;
+            pin.style.transform = "translate(-50%, -50%)";
         }
 
-        requestAnimationFrame(positionTamilNaduPin);
-        window.addEventListener("resize", positionTamilNaduPin);
+        requestAnimationFrame(placePin);
+        window.addEventListener("resize", placePin);
+
+        console.log("India map loaded successfully!");
 
     } catch (error) {
         console.error("India map error:", error);
     }
 }
 
-loadAccurateIndiaMap();
+loadIndiaMap();
