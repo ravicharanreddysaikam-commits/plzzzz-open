@@ -1,50 +1,5 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-async function loadIndiaMap() {
-  const mount = $('#indiaMapGraphic');
 
-  try {
-   const response = await fetch('assets/maps/india.svg');
-    if (!response.ok) {
-      throw new Error('India SVG could not be loaded');
-    }
-
-    const svgText = await response.text();
-    const parsed = new DOMParser().parseFromString(
-      svgText,
-      'image/svg+xml'
-    );
-
-    const svg = parsed.querySelector('svg');
-
-    if (!svg) throw new Error('Invalid SVG map');
-
-    mount.replaceChildren(document.importNode(svg, true));
-
-    const regions = mount.querySelectorAll('path, polygon');
-
-    regions.forEach(shape => {
-      const title = (
-        shape.querySelector('title')?.textContent ||
-        shape.getAttribute('id') ||
-        shape.getAttribute('data-name') ||
-        ''
-      ).trim().toLowerCase();
-
-      if (title === 'tamil nadu') {
-        shape.classList.add('tn-highlight');
-      } else {
-        shape.classList.add('state-shape');
-      }
-    });
-
-    if (!mount.querySelector('.tn-highlight')) {
-      throw new Error('Tamil Nadu shape not found in SVG');
-    }
-
-  } catch (error) {
-    console.error('India map loading error:', error);
-  }
-}
 
 loadIndiaMap();
 const scenes=$$('.scene');function go(id){scenes.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});}
@@ -296,16 +251,18 @@ const style=document.createElement('style');style.textContent='@keyframes twinkl
 
 async function loadIndiaMap() {
     const graphic = document.getElementById("indiaMapGraphic");
-    const map = document.getElementById("indiaMap");
-    const pin = map?.querySelector(".tn-pin");
 
-    if (!graphic || !map || !pin) return;
+    if (!graphic) return;
 
     try {
         const response = await fetch("assets/maps/india.svg");
-        if (!response.ok) throw new Error("SVG not found");
+
+        if (!response.ok) {
+            throw new Error("SVG file not found");
+        }
 
         const svgText = await response.text();
+
         const parsed = new DOMParser().parseFromString(
             svgText, "image/svg+xml"
         );
@@ -313,36 +270,22 @@ async function loadIndiaMap() {
         const svg = parsed.documentElement;
 
         if (svg.tagName.toLowerCase() !== "svg") {
-            throw new Error("Invalid SVG");
+            throw new Error("Invalid SVG file");
         }
 
-        graphic.replaceChildren(document.importNode(svg, true));
+        graphic.replaceChildren(
+            document.importNode(svg, true)
+        );
 
-        const tn = graphic.querySelector("#IN-TN");
-        if (!tn) throw new Error("Tamil Nadu path missing");
-
-        graphic.querySelectorAll("svg path").forEach(path => {
-            path.classList.toggle("tn-highlight", path.id === "IN-TN");
-            path.classList.toggle("state-shape", path.id !== "IN-TN");
+        graphic.querySelectorAll("path, polygon").forEach(shape => {
+            if (shape.id === "IN-TN") {
+                shape.classList.add("tn-highlight");
+            } else {
+                shape.classList.add("state-shape");
+            }
         });
 
-        function placePin() {
-            const rect = map.getBoundingClientRect();
-            const bounds = tn.getBBox();
-            const point = new DOMPoint(
-                bounds.x + bounds.width / 2,
-                bounds.y + bounds.height / 2
-            ).matrixTransform(tn.getScreenCTM());
-
-            pin.style.left = `${point.x - rect.left}px`;
-            pin.style.top = `${point.y - rect.top}px`;
-            pin.style.transform = "translate(-50%, -50%)";
-        }
-
-        requestAnimationFrame(placePin);
-        window.addEventListener("resize", placePin);
-
-        console.log("India map loaded successfully!");
+        console.log("India map successfully loaded!");
 
     } catch (error) {
         console.error("India map error:", error);
@@ -350,3 +293,4 @@ async function loadIndiaMap() {
 }
 
 loadIndiaMap();
+
