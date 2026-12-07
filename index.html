@@ -21,15 +21,43 @@
   <div class="bottom-hint">SCROLL LESS. FEEL MORE. <span>✦</span></div>
 </section>
 
+
 <section class="scene" id="journey">
   <div class="journey-copy">
     <div class="eyebrow">A JOURNEY THROUGH SPACE & TIME</div>
     <h2 class="section-title">Across the universe,<br><em>to the place it began.</em></h2>
-    <p class="muted">One little light was about to make a whole world happier.</p>
-    <button class="gold-btn" id="zoomBtn">FOLLOW THE LIGHT <span>↗</span></button>
+    <p class="muted" id="journeyStatus">Somewhere in this universe, a beautiful story began.</p>
+    <button class="gold-btn" id="zoomBtn">BEGIN THE JOURNEY <span>↗</span></button>
   </div>
-  <div class="cosmos-stage"><div class="earth-glow"></div><div class="earth"><div class="earth-land"></div><div class="earth-shine"></div></div><div class="pin"><i></i><span>INDIA</span></div><div class="orbit-ring"></div><div class="zoom-label">INDIA · TAMIL NADU</div></div>
+
+  <div class="cosmos-stage" id="cosmosStage">
+    <div class="galaxy-glow"></div>
+    <div class="earth">
+      <div class="earth-land"></div>
+      <div class="earth-shine"></div>
+    </div>
+
+    <div class="india-map" id="indiaMap">
+      <svg viewBox="0 0 400 450" role="img" aria-label="India map">
+        <path class="india-outline"
+          d="M145 18 L190 32 216 55 248 68 263 100 293 117
+          278 145 302 169 282 198 293 225 270 254 252 287
+          230 322 212 365 190 416 171 385 155 350 135 320
+          116 293 99 266 80 243 91 213 72 190 89 164
+          77 137 103 112 110 80 132 58 Z"/>
+        <path class="tn-highlight"
+          d="M252 287 L270 254 283 269 278 300 260 328
+          246 353 230 365 224 342 238 316 Z"/>
+      </svg>
+      <div class="india-label">INDIA</div>
+      <div class="tn-pin"><span></span>TAMIL NADU</div>
+    </div>
+
+    <div class="orbit-ring"></div>
+    <div class="zoom-label" id="zoomLabel">THE BLUE PLANET</div>
+  </div>
 </section>
+
 
 <section class="scene birth" id="birth">
   <div class="birth-stars"></div>
@@ -61,7 +89,11 @@
   </div>
   <button class="gold-btn" id="cutBtn">🔪 &nbsp; CUT THE CAKE</button>
   <p class="tiny-note">Tap the knife when you're ready</p>
-  <div class="confetti" id="confetti"></div>
+ <div class="confetti" id="confetti"></div>
+<canvas id="celebrationCanvas"></canvas>
+<div class="portrait-caption" id="portraitCaption">
+  A universe of little stars… all leading to you.
+</div>
 </section>
 
 <section class="scene timeline-scene" id="timeline">
