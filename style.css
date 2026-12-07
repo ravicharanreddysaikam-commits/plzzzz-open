@@ -241,3 +241,20 @@
     bottom: 5%;
   }
 }
+/* Full-screen birthday fireworks */
+#cake {
+  position: relative;
+}
+
+#celebrationCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#cake.celebration-on #celebrationCanvas {
+  opacity: 1;
+}
