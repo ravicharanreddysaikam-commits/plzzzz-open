@@ -294,3 +294,20 @@ async function loadIndiaMap() {
 
 loadIndiaMap();
 
+
+/* India state colours */
+#indiaMapGraphic svg .state-shape {
+    fill: #101b35 !important;
+    stroke: #d8b66a !important;
+    stroke-width: 1.2px;
+}
+
+/* Tamil Nadu golden highlight */
+#indiaMapGraphic svg #IN-TN,
+#indiaMapGraphic svg .tn-highlight {
+    fill: #FFD700 !important;
+    stroke: #FFFFFF !important;
+    stroke-width: 2.5px !important;
+    filter: drop-shadow(0 0 8px #FFD700)
+            drop-shadow(0 0 18px #FFAE00);
+}
