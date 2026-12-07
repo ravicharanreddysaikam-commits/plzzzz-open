@@ -388,3 +388,7 @@
 #indiaMap {
     margin-top: -1000px !important;
 }
+#indiaMapGraphic {
+    position: relative !important;
+    top: -100px !important;
+}
