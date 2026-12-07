@@ -332,3 +332,37 @@
     transform: translate(-50%, -50%);
     z-index: 10;
 }
+#indiaMap {
+    position: relative;
+}
+
+#indiaMapGraphic {
+    width: 100%;
+    height: 100%;
+}
+
+#indiaMapGraphic svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+#indiaMapGraphic svg path {
+    fill: #14213d;
+    stroke: #d9b76a;
+    stroke-width: 1.5;
+}
+
+#indiaMapGraphic svg #IN-TN {
+    fill: #ffd700 !important;
+    stroke: white;
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 8px gold);
+}
+
+.tn-pin {
+    position: absolute;
+    z-index: 20;
+    transform: translate(-50%, -50%);
+}
