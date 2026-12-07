@@ -277,14 +277,22 @@ async function loadIndiaMap() {
             document.importNode(svg, true)
         );
 
-        graphic.querySelectorAll("path, polygon").forEach(shape => {
-            if (shape.id === "IN-TN") {
-                shape.classList.add("tn-highlight");
-            } else {
-                shape.classList.add("state-shape");
-            }
-        });
+      graphic.querySelectorAll("path, polygon").forEach(shape => {
+    if (shape.id === "IN-TN") {
+        shape.classList.add("tn-highlight");
 
+        shape.style.setProperty("fill", "#FFD700", "important");
+        shape.style.setProperty("stroke", "#FFFFFF", "important");
+        shape.style.setProperty("stroke-width", "2.5px", "important");
+        shape.style.setProperty(
+            "filter",
+            "drop-shadow(0 0 8px #FFD700) drop-shadow(0 0 18px #FFAE00)",
+            "important"
+        );
+    } else {
+        shape.classList.add("state-shape");
+    }
+});
         console.log("India map successfully loaded!");
 
     } catch (error) {
