@@ -13,7 +13,9 @@ function go(id){
     document.body.classList.remove('royal-bg-active');
     stopPetals();
   }
-  if (id === 'book') setupBeachBackground();
+  if (id === 'book') {
+    setTimeout(() => setupBeachBackground(), 100);
+  }
 }
 
 // ===== Starfield =====
@@ -61,36 +63,31 @@ function createRose(initial){
   setTimeout(() => rose.remove(), 16000);
 }
 
-// ===== BEACH BACKGROUND FOR BOOK SCENE =====
+// ===== BEACH BACKGROUND =====
 function setupBeachBackground(){
   const bookScene = document.getElementById('book');
   if (!bookScene) return;
   
-  // Sun glow
+  console.log('🏖️ Setting up beach background...');
+  
   if (!bookScene.querySelector('.sun-glow')) {
     const sun = document.createElement('div');
     sun.className = 'sun-glow';
     bookScene.appendChild(sun);
   }
-  
-  // Clouds
   if (!bookScene.querySelector('.cloud1')) {
     const c1 = document.createElement('div');
     c1.className = 'cloud cloud1';
     bookScene.appendChild(c1);
-    
     const c2 = document.createElement('div');
     c2.className = 'cloud cloud2';
     bookScene.appendChild(c2);
   }
-  
-  // Water drops
   if (!bookScene.querySelector('.water-drops')) {
     const drops = document.createElement('div');
     drops.className = 'water-drops';
     bookScene.appendChild(drops);
-    
-    for (let i = 0; i < 25; i++) {
+    for (let i = 0; i < 30; i++) {
       const drop = document.createElement('i');
       drop.style.left = Math.random() * 100 + '%';
       drop.style.animationDuration = (3 + Math.random() * 4) + 's';
@@ -100,6 +97,7 @@ function setupBeachBackground(){
       drops.appendChild(drop);
     }
   }
+  console.log('✅ Beach ready!');
 }
 
 // ===== BEGIN =====
@@ -180,7 +178,7 @@ $$('[data-next]').forEach(btn => {
   btn.addEventListener('click', () => go(btn.dataset.next));
 });
 
-// ===== CRACKERS + FACE REVEAL =====
+// ===== CRACKERS =====
 const crackerCanvas = $('#crackerCanvas');
 let crackerCtx = null;
 let crackerParticles = [];
@@ -342,7 +340,7 @@ function stopCrackers(){
   }, 3000);
 }
 
-// ===== CAKE LOGIC =====
+// ===== CAKE =====
 const cakePrompt = $('#cakePrompt');
 const flame = $('#flame');
 let candleTimer = null;
@@ -392,7 +390,7 @@ $('#cutBtn').addEventListener('click', () => {
   }, 9000);
 });
 
-// ===== BOOK LOGIC =====
+// ===== BOOK =====
 let page = 1;
 const captions = [
   'A little moment, a forever memory.',
@@ -457,78 +455,4 @@ if (bookSceneEl) {
           heart.style.bottom = '0';
           heart.style.top = 'auto';
           heart.style.fontSize = (12+Math.random()*12)+'px';
-          heart.style.color = ['#ff6b9d','#ff1493','#ffb6c1','#ff69b4','#d9bd80'][Math.floor(Math.random()*5)];
-          heart.style.setProperty('--hx',(Math.random()-.5)*40+'px');
-          heart.style.animation = 'bookHeartFloat 3s ease-out forwards';
-          bookHearts.appendChild(heart);
-          setTimeout(()=>heart.remove(), 3000);
-        }, 800);
-      }
-    } else {
-      if (autoHeartInterval) { clearInterval(autoHeartInterval); autoHeartInterval = null; }
-    }
-  }).observe(bookSceneEl, {attributes:true, attributeFilter:['class']});
-}
-
-$('#prevPage').addEventListener('click', ()=>{ if(page>1){page--; showPage();} });
-$('#nextPage').addEventListener('click', ()=>{ if(page<20){page++; showPage();} });
-$('#futureBtn').addEventListener('click', ()=>go('future'));
-
-// ===== LETTER HEARTS =====
-const letterHearts = $('#letterHearts');
-let letterHeartInterval = null;
-const letterSceneEl = $('#letter');
-if (letterSceneEl) {
-  new MutationObserver(() => {
-    if (letterSceneEl.classList.contains('active')) {
-      if (!letterHeartInterval) {
-        letterHeartInterval = setInterval(() => {
-          if (!letterHearts) return;
-          const heart = document.createElement('i');
-          heart.textContent = '❤';
-          heart.style.left = Math.random()*100+'%';
-          heart.style.bottom = '0';
-          heart.style.color = ['#ff6b9d','#ff1493','#ffb6c1','#ff69b4','#d9bd80'][Math.floor(Math.random()*5)];
-          heart.style.animationDuration = (3+Math.random()*3)+'s';
-          letterHearts.appendChild(heart);
-          setTimeout(()=>heart.remove(), 4000);
-        }, 600);
-      }
-    } else {
-      if (letterHeartInterval) { clearInterval(letterHeartInterval); letterHeartInterval = null; }
-    }
-  }).observe(letterSceneEl, {attributes:true, attributeFilter:['class']});
-}
-
-// ===== RESTART =====
-$('#restart').addEventListener('click', () => {
-  page = 1;
-  if (cakeEl) cakeEl.classList.remove('cake-cut');
-  if ($('#confetti')) $('#confetti').innerHTML = '';
-  $('#futureBtn').classList.add('hidden');
-  stopCrackers();
-  stopPetals();
-  document.body.classList.remove('royal-bg-active');
-  go('welcome');
-});
-
-// ===== AUDIO =====
-let audio = null, playing = false;
-$('#soundToggle').addEventListener('click', async () => {
-  if (!audio) {
-    audio = new Audio('assets/audio/ambient.mp3');
-    audio.loop = true;
-    audio.volume = .32;
-  }
-  try {
-    if (!playing) {
-      await audio.play(); playing = true;
-      $('#soundToggle span').textContent = 'Sound on';
-    } else {
-      audio.pause(); playing = false;
-      $('#soundToggle span').textContent = 'Sound off';
-    }
-  } catch(e) {
-    $('#soundToggle span').textContent = 'Add ambient.mp3';
-  }
-});
+          heart.style.color = ['#ff6b9d','#ff149
