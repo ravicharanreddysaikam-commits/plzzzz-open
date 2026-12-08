@@ -37,7 +37,7 @@ body{position:relative}
 .bottom-hint{position:absolute;bottom:32px;font-size:8px;letter-spacing:.25em;color:#797286}
 .bottom-hint span{color:#d9bd80;margin-left:8px}
 
-/* ===== Journey / Globe (SAME) ===== */
+/* Journey / Globe (SAME) */
 .journey-copy{position:relative;z-index:5;max-width:530px;transition:opacity .8s ease}
 .cosmos-stage{position:relative;width:min(76vw,440px);height:min(76vw,440px);margin:25px auto 0;display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease;z-index:1}
 #earthLayer{position:absolute;inset:0;display:grid;place-items:center;z-index:2;transition:transform 1.6s cubic-bezier(.6,0,.4,1), opacity 1.6s ease}
@@ -85,7 +85,6 @@ body{position:relative}
 .cake-glow{position:absolute;top:0;left:65px;width:100px;height:100px;background:#e8b96a22;filter:blur(30px)}
 .sparkles{position:absolute;bottom:0;width:100%;color:#e5c88b;letter-spacing:5px}
 .tiny-note{font-size:9px;color:#797286}
-
 .cake-cut .cake-body{transform:rotate(-10deg) translateX(20px) translateY(5px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 .cake-cut .cake-top{transform:rotate(-10deg) translateX(20px) translateY(5px)}
 .cake-cut .flame{opacity:0;transform:scale(0)}
@@ -96,26 +95,21 @@ body{position:relative}
 .confetti i{position:absolute;width:6px;height:10px;background:#d9bd80;animation:fall 2.5s ease-out forwards}
 @keyframes fall{to{transform:translateY(90vh) rotate(500deg);opacity:0}}
 
-/* Hearts */
-.hearts-bg{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity 1s ease}
-.hearts-bg.active{opacity:1}
-.hearts-bg i{position:absolute;font-size:24px;color:#ffb6c1;animation:heartFloat 4s ease-in infinite}
-@keyframes heartFloat{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:1}100%{transform:translateY(-100vh) scale(1.2);opacity:0}}
-
-/* Rose gold overlay */
-.rose-gold-overlay{position:fixed;inset:0;background:linear-gradient(135deg, #f4c2c2 0%, #e8b4b8 25%, #d9bd80 50%, #e8b4b8 75%, #f4c2c2 100%);opacity:0;pointer-events:none;z-index:6;transition:opacity 2s ease;display:flex;align-items:center;justify-content:center}
-.rose-gold-overlay.active{opacity:.85}
-.friend-quote{font-family:'Cormorant Garamond', serif;font-size:clamp(28px, 5vw, 48px);color:#4a2c2a;text-align:center;padding:0 8vw;font-style:italic;font-weight:600;line-height:1.4;text-shadow:0 2px 10px rgba(255,255,255,.4);opacity:0;transform:translateY(20px);transition:opacity 1s ease, transform 1s ease}
-.friend-quote.show{opacity:1;transform:translateY(0)}
-
-/* ===== ROYAL MODE (timeline onwards — cool colours) ===== */
-.royal-mode{
-  background:radial-gradient(ellipse at 50% 30%, #1a1f4d 0%, #0d0f2e 40%, #05060f 100%) !important;
+/* ===== ROYAL BG — COLORFUL ANIMATED (timeline onwards) ===== */
+body.royal-bg-active{
+  background:linear-gradient(125deg, #1a1a4d, #2d1b69, #4a1a5c, #1b3a6b, #2d1b69, #1a1a4d) !important;
+  background-size:400% 400% !important;
+  animation:royalGradient 18s ease infinite !important;
   transition:background 2s ease;
 }
-.royal-mode.active{
-  background:radial-gradient(ellipse at 50% 30%, #1a1f4d 0%, #0d0f2e 40%, #05060f 100%) !important;
+@keyframes royalGradient{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
 }
+body.royal-bg-active #stars,
+body.royal-bg-active #starfield{opacity:0 !important}
+
 .royal-mode .eyebrow{color:#d9bd80}
 .royal-mode .section-title em,.royal-mode .future-title em,.royal-mode .final-title em{color:#e8d49a}
 .royal-mode .muted,.royal-mode .future-copy,.royal-mode .final-copy{color:#9fa4c4}
@@ -130,13 +124,12 @@ body{position:relative}
 .royal-mode .signature{color:#d9bd80}
 .royal-mode .restart{color:#9fa4c4}
 
-/* ===== BOOK — SIDE BY SIDE ===== */
-.book-layout{display:grid;grid-template-columns:1fr 1fr;gap:30px;width:min(900px,100%);margin:30px auto 0;align-items:stretch}
-.book-side{display:flex;flex-direction:column}
+/* Book */
+.book-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;width:min(950px,100%);margin:30px auto 0;align-items:stretch}
 .book-side-left{position:relative}
-.book-image-wrap{position:relative;background:#fff5f5;border:2px solid #d9bd80;border-radius:8px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);cursor:pointer;transition:transform .3s ease;overflow:hidden;min-height:400px;display:flex;align-items:center;justify-content:center}
+.book-image-wrap{position:relative;background:#fff5f5;border:2px solid #d9bd80;border-radius:8px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);cursor:pointer;transition:transform .3s ease;overflow:hidden;min-height:420px;display:flex;align-items:center;justify-content:center}
 .book-image-wrap:hover{transform:scale(1.02)}
-.book-image-wrap img{width:100%;height:380px;object-fit:contain;display:none;background:#e0d7ca;border-radius:4px}
+.book-image-wrap img{width:100%;height:400px;object-fit:contain;display:none;background:#e0d7ca;border-radius:4px}
 .book-image-wrap img.loaded{display:block}
 .book-image-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#6d5964;gap:10px;text-align:center}
 .book-image-placeholder span{font-size:36px;color:#a77b54}
@@ -149,7 +142,7 @@ body{position:relative}
   100%{transform:translate(var(--hx,0), -180px) scale(.8);opacity:0}
 }
 .book-side-right{display:flex;align-items:center;justify-content:center}
-.book-matter{background:linear-gradient(135deg, rgba(26,31,77,.9), rgba(13,15,46,.95));border:2px solid #d9bd80;border-radius:8px;padding:40px 30px;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5);min-height:400px}
+.book-matter{background:linear-gradient(135deg, rgba(26,31,77,.9), rgba(13,15,46,.95));border:2px solid #d9bd80;border-radius:8px;padding:40px 30px;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5);min-height:420px}
 .book-page-num{font:10px Manrope;letter-spacing:.2em;color:#d9bd80;margin-bottom:20px}
 .book-caption{font:24px 'Cormorant Garamond';color:#f4ead8;margin-bottom:30px;line-height:1.4}
 .book-actions{display:flex;gap:15px;margin-bottom:20px}
@@ -159,6 +152,21 @@ body{position:relative}
 .book-progress{width:80%;height:3px;background:#ffffff20;border-radius:2px;overflow:hidden;margin-bottom:15px}
 .book-progress span{display:block;height:100%;width:5%;background:#d9bd80;transition:width .3s}
 .book-help{font-size:9px;color:#9fa4c4;letter-spacing:.1em}
+
+/* Letter hearts */
+.letter-card{position:relative;overflow:hidden}
+.letter-hearts{position:absolute;inset:0;pointer-events:none;z-index:2}
+.letter-hearts i{position:absolute;font-size:16px;color:#ff6b9d;animation:letterHeartFloat 4s ease-in infinite;opacity:.6}
+@keyframes letterHeartFloat{
+  0%{transform:translateY(0) scale(.5);opacity:0}
+  20%{opacity:.8}
+  100%{transform:translateY(-110%) scale(1.2);opacity:0}
+}
+
+/* Finale */
+.final-title{font-size:clamp(36px,6vw,70px);line-height:1.05}
+.final-copy{max-width:600px}
+.final-wish{font-style:italic}
 
 /* Photo Reveal Canvas */
 .photo-reveal{position:fixed;inset:0;z-index:15;pointer-events:none;width:100%;height:100%}
