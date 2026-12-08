@@ -22,20 +22,17 @@
 </header>
 
 <main>
-<!-- 1. WELCOME -->
+<!-- WELCOME -->
 <section class="scene active" id="welcome">
   <div class="eyebrow reveal">A LITTLE UNIVERSE, MADE JUST FOR YOU</div>
   <h1 class="hero-title reveal">Some stars are born<br><em>to make life brighter.</em></h1>
   <p class="subline reveal">Tonight, the universe has one name in mind.</p>
   <button class="gold-btn reveal" id="beginBtn">ENTER HER UNIVERSE <span>↗</span></button>
-  <div class="orbit-art">
-    <div class="orbit o1"></div><div class="orbit o2"></div>
-    <div class="planet"></div><div class="orbit-dot"></div>
-  </div>
+  <div class="orbit-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="planet"></div><div class="orbit-dot"></div></div>
   <div class="bottom-hint">SCROLL LESS. FEEL MORE. <span>✦</span></div>
 </section>
 
-<!-- 2. JOURNEY (MAP — SAME) -->
+<!-- JOURNEY (MAP — SAME) -->
 <section class="scene" id="journey">
   <div class="journey-copy">
     <div class="eyebrow">A JOURNEY THROUGH SPACE & TIME</div>
@@ -43,47 +40,25 @@
     <p class="muted">One little light was about to make a whole world happier.</p>
     <button class="gold-btn" id="zoomBtn">FOLLOW THE LIGHT <span>↗</span></button>
   </div>
-
   <div class="cosmos-stage" id="cosmosStage">
     <div id="earthLayer">
       <div class="earth-glow"></div>
-      <div class="earth" id="earth">
-        <div class="earth-land"></div>
-        <div class="earth-shine"></div>
-      </div>
+      <div class="earth" id="earth"><div class="earth-land"></div><div class="earth-shine"></div></div>
     </div>
-
     <img id="indiaMapImg" src="assets/maps/india.svg" alt="India Map"
-         style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
-                opacity:0;transition:opacity 1.2s ease;padding:8%;z-index:3;pointer-events:none;
-                filter:drop-shadow(0 0 12px #d9bd80aa) invert(1) sepia(1) saturate(3) hue-rotate(10deg);">
-
-    <svg id="tnOverlay" viewBox="0 0 400 480"
-         style="position:absolute;inset:0;width:100%;height:100%;padding:8%;
-                pointer-events:none;z-index:4;">
-      <circle id="tnHighlight" cx="165" cy="410" r="28" fill="none"
-              stroke="#ffd47a" stroke-width="1.5" stroke-dasharray="4 3"
-              opacity="0" style="transition:opacity .6s ease;"/>
-      <path id="tnBorder" 
-            d="M150,395 L165,388 L178,395 L182,408 L178,420 L165,428 L152,420 L148,408 Z"
-            fill="none" stroke="#ffd47a" stroke-width="2"
-            opacity="0" style="transition:opacity .8s ease; filter:drop-shadow(0 0 6px #ffd47a);"/>
-      <circle id="tnDot" cx="165" cy="410" r="6" fill="#ffd47a" opacity="0"
-              style="transition:opacity .8s ease;filter:drop-shadow(0 0 8px #ffd47a);"/>
-      <text id="tnLabel" x="180" y="416" fill="#ffd47a" font-size="11"
-            letter-spacing="3" opacity="0"
-            style="transition:opacity .8s ease;font-family:Manrope,sans-serif;">TAMIL NADU</text>
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.2s ease;padding:8%;z-index:3;pointer-events:none;filter:drop-shadow(0 0 12px #d9bd80aa) invert(1) sepia(1) saturate(3) hue-rotate(10deg);">
+    <svg id="tnOverlay" viewBox="0 0 400 480" style="position:absolute;inset:0;width:100%;height:100%;padding:8%;pointer-events:none;z-index:4;">
+      <circle id="tnHighlight" cx="165" cy="410" r="28" fill="none" stroke="#ffd47a" stroke-width="1.5" stroke-dasharray="4 3" opacity="0" style="transition:opacity .6s ease;"/>
+      <path id="tnBorder" d="M150,395 L165,388 L178,395 L182,408 L178,420 L165,428 L152,420 L148,408 Z" fill="none" stroke="#ffd47a" stroke-width="2" opacity="0" style="transition:opacity .8s ease;filter:drop-shadow(0 0 6px #ffd47a);"/>
+      <circle id="tnDot" cx="165" cy="410" r="6" fill="#ffd47a" opacity="0" style="transition:opacity .8s ease;filter:drop-shadow(0 0 8px #ffd47a);"/>
+      <text id="tnLabel" x="180" y="416" fill="#ffd47a" font-size="11" letter-spacing="3" opacity="0" style="transition:opacity .8s ease;font-family:Manrope,sans-serif;">TAMIL NADU</text>
     </svg>
-
-    <div id="pin">
-      <i></i>
-      <span>INDIA</span>
-    </div>
+    <div id="pin"><i></i><span>INDIA</span></div>
     <div class="zoom-label">INDIA · TAMIL NADU</div>
   </div>
 </section>
 
-<!-- 3. BIRTH -->
+<!-- BIRTH -->
 <section class="scene birth" id="birth">
   <div class="birth-stars"></div>
   <div class="eyebrow">THE NIGHT EVERYTHING CHANGED</div>
@@ -94,7 +69,7 @@
   <button class="text-next" data-next="greeting">CONTINUE THE STORY <span>→</span></button>
 </section>
 
-<!-- 4. GREETING -->
+<!-- GREETING -->
 <section class="scene greeting" id="greeting">
   <div class="eyebrow">TODAY, THE STARS ALIGN FOR YOU</div>
   <div class="greeting-orb">✦</div>
@@ -104,35 +79,22 @@
   <button class="gold-btn" data-next="cake">MAKE A WISH <span>↗</span></button>
 </section>
 
-<!-- 5. CAKE -->
+<!-- CAKE -->
 <section class="scene cake-scene" id="cake">
   <div class="eyebrow">A LITTLE MOMENT, JUST FOR YOU</div>
   <h2 class="section-title">Vishnu, please <em>blow the cake.</em></h2>
   <p class="muted" id="cakePrompt">Close your eyes, make a wish…</p>
-  
   <div class="cake-wrap" id="cakeWrap">
-    <div class="cake-glow"></div>
-    <div class="flame" id="flame"></div>
-    <div class="candle"></div>
-    <div class="cake-top"></div>
-    <div class="cake-body"><div class="icing"></div><div class="cake-drips"></div></div>
-    <div class="cake-plate"></div>
-    <div class="sparkles">✦　·　✧　　·　✦</div>
+    <div class="cake-glow"></div><div class="flame" id="flame"></div><div class="candle"></div>
+    <div class="cake-top"></div><div class="cake-body"><div class="icing"></div><div class="cake-drips"></div></div>
+    <div class="cake-plate"></div><div class="sparkles">✦　·　✧　　·　✦</div>
   </div>
-  
   <button class="gold-btn" id="cutBtn">🔪 &nbsp; CUT THE CAKE</button>
   <p class="tiny-note">Tap the knife when you're ready</p>
-  
-  <div id="heartsBg" class="hearts-bg"></div>
-  
-  <div id="roseGoldOverlay" class="rose-gold-overlay">
-    <div class="friend-quote" id="friendQuote">"Some friendships are written in the stars."</div>
-  </div>
-  
   <div class="confetti" id="confetti"></div>
 </section>
 
-<!-- 6. TIMELINE (ROYAL BG STARTS) -->
+<!-- TIMELINE -->
 <section class="scene timeline-scene royal-mode" id="timeline">
   <div class="eyebrow">A LIFE FULL OF LITTLE CHAPTERS</div>
   <h2 class="section-title">From 2003 <em>to 2026.</em></h2>
@@ -149,25 +111,19 @@
   <button class="gold-btn" data-next="book">LET'S SEE YOUR AMAZING LIFE <span>↗</span></button>
 </section>
 
-<!-- 7. BOOK (SIDE-BY-SIDE + HEARTS) -->
+<!-- BOOK -->
 <section class="scene book-scene royal-mode" id="book">
   <div class="eyebrow">A COLLECTION OF LITTLE FOREVER MOMENTS</div>
   <h2 class="section-title">The <em>memory book.</em></h2>
   <p class="muted">Twenty pages. Twenty snapshots. A million feelings.</p>
-  
   <div class="book-layout">
     <div class="book-side book-side-left">
       <div class="book-image-wrap" id="bookImageWrap">
         <img id="bookImage" src="assets/photos/1.jpg" alt="Memory photo">
-        <div class="book-image-placeholder" id="bookImagePlaceholder">
-          <span>✧</span>
-          <b>Your memory goes here</b>
-          <small>Add photo as <code>1.jpg</code></small>
-        </div>
+        <div class="book-image-placeholder" id="bookImagePlaceholder"><span>✧</span><b>Your memory goes here</b><small>Add photo as <code>1.jpg</code></small></div>
         <div class="book-hearts" id="bookHearts"></div>
       </div>
     </div>
-    
     <div class="book-side book-side-right">
       <div class="book-matter">
         <div class="book-page-num" id="bookPageNum">01 / 20</div>
@@ -181,11 +137,10 @@
       </div>
     </div>
   </div>
-  
   <button class="gold-btn hidden" id="futureBtn">TURN THE PAGE TO YOUR FUTURE <span>↗</span></button>
 </section>
 
-<!-- 8. FUTURE -->
+<!-- FUTURE -->
 <section class="scene future-scene royal-mode" id="future">
   <div class="future-star">✦</div>
   <div class="eyebrow">THE NEXT CHAPTER IS YOURS</div>
@@ -194,10 +149,11 @@
   <button class="gold-btn" data-next="letter">ONE LAST THING… <span>↗</span></button>
 </section>
 
-<!-- 9. LETTER -->
+<!-- LETTER -->
 <section class="scene letter-scene royal-mode" id="letter">
   <div class="eyebrow">A NOTE FROM YOUR FRIEND</div>
-  <div class="letter-card">
+  <div class="letter-card" id="letterCard">
+    <div class="letter-hearts" id="letterHearts"></div>
     <div class="letter-top">A LITTLE LETTER <span>✧</span></div>
     <h2>Dear <em>Vishnuupriya,</em></h2>
     <p>It's funny how some people enter our lives without any big announcement. We got to know each other just a couple of months ago, and somehow, in this short time, you've become a genuinely good friend.</p>
@@ -209,20 +165,20 @@
   <button class="gold-btn" data-next="finale">KEEP THIS LITTLE MEMORY <span>↗</span></button>
 </section>
 
-<!-- 10. FINALE -->
+<!-- FINALE -->
 <section class="scene finale royal-mode" id="finale">
   <div class="finale-halo"></div>
   <div class="eyebrow">AND BEFORE YOU GO…</div>
-  <h2 class="final-title">Don't forget<br>our <em>special treat.</em></h2>
-  <p class="final-copy">Here's to lovely days, unexpected adventures,<br>and a wonderful year ahead.</p>
-  <div class="final-wish">Have the nicest days and the most wonderful year, Vishnuupriya.</div>
-  <div class="signature">HAPPY BIRTHDAY <span>✦</span></div>
+  <h2 class="final-title">Naa thambi laa,<br>nee <em>frnd laa.</em></h2>
+  <p class="final-copy">Difficult times vastayi — but you always have a friend and a thambi standing beside you.<br>I'll always be there.</p>
+  <div class="final-wish">And don't forget our special treat…</div>
+  <div class="signature">MARCHIPOKU VISHNUU <span>✦</span></div>
   <button class="restart" id="restart">↺ EXPERIENCE AGAIN</button>
 </section>
 </main>
 
-<canvas id="photoReveal" class="photo-reveal hidden"></canvas>
 <canvas id="crackerCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;display:none;"></canvas>
+<canvas id="photoReveal" class="photo-reveal hidden"></canvas>
 
 <script src="script.js"></script>
 </body>
