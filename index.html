@@ -34,7 +34,7 @@
   <div class="bottom-hint">SCROLL LESS. FEEL MORE. <span>✦</span></div>
 </section>
 
-<!-- 2. JOURNEY -->
+<!-- 2. JOURNEY (MAP — SAME) -->
 <section class="scene" id="journey">
   <div class="journey-copy">
     <div class="eyebrow">A JOURNEY THROUGH SPACE & TIME</div>
@@ -44,7 +44,6 @@
   </div>
 
   <div class="cosmos-stage" id="cosmosStage">
-    <!-- GLOBE -->
     <div id="earthLayer">
       <div class="earth-glow"></div>
       <div class="earth" id="earth">
@@ -53,44 +52,32 @@
       </div>
     </div>
 
-    <!-- INDIA MAP — white to gold via filter -->
     <img id="indiaMapImg" src="assets/maps/india.svg" alt="India Map"
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
                 opacity:0;transition:opacity 1.2s ease;padding:8%;z-index:3;pointer-events:none;
                 filter:drop-shadow(0 0 12px #d9bd80aa) invert(1) sepia(1) saturate(3) hue-rotate(10deg);">
 
-    <!-- TN OVERLAY — dot + label + border highlight -->
     <svg id="tnOverlay" viewBox="0 0 400 480"
          style="position:absolute;inset:0;width:100%;height:100%;padding:8%;
                 pointer-events:none;z-index:4;">
-      
-      <!-- TN region highlight (glowing dashed circle) -->
       <circle id="tnHighlight" cx="165" cy="410" r="28" fill="none"
               stroke="#ffd47a" stroke-width="1.5" stroke-dasharray="4 3"
               opacity="0" style="transition:opacity .6s ease;"/>
-      
-      <!-- TN border outline (glowing shape) -->
       <path id="tnBorder" 
             d="M150,395 L165,388 L178,395 L182,408 L178,420 L165,428 L152,420 L148,408 Z"
             fill="none" stroke="#ffd47a" stroke-width="2"
             opacity="0" style="transition:opacity .8s ease; filter:drop-shadow(0 0 6px #ffd47a);"/>
-      
-      <!-- TN dot -->
       <circle id="tnDot" cx="165" cy="410" r="6" fill="#ffd47a" opacity="0"
               style="transition:opacity .8s ease;filter:drop-shadow(0 0 8px #ffd47a);"/>
-      
-      <!-- TN label -->
       <text id="tnLabel" x="180" y="416" fill="#ffd47a" font-size="11"
             letter-spacing="3" opacity="0"
             style="transition:opacity .8s ease;font-family:Manrope,sans-serif;">TAMIL NADU</text>
     </svg>
 
-    <!-- PIN -->
     <div id="pin">
       <i></i>
       <span>INDIA</span>
     </div>
-
     <div class="zoom-label">INDIA · TAMIL NADU</div>
   </div>
 </section>
@@ -116,12 +103,13 @@
   <button class="gold-btn" data-next="cake">MAKE A WISH <span>↗</span></button>
 </section>
 
-<!-- 5. CAKE -->
+<!-- 5. CAKE (UPDATED — 3 sec candle off, crackers, hearts) -->
 <section class="scene cake-scene" id="cake">
   <div class="eyebrow">A LITTLE MOMENT, JUST FOR YOU</div>
   <h2 class="section-title">Vishnu, please <em>blow the cake.</em></h2>
   <p class="muted" id="cakePrompt">Close your eyes, make a wish…</p>
-  <div class="cake-wrap">
+  
+  <div class="cake-wrap" id="cakeWrap">
     <div class="cake-glow"></div>
     <div class="flame" id="flame"></div>
     <div class="candle"></div>
@@ -130,8 +118,17 @@
     <div class="cake-plate"></div>
     <div class="sparkles">✦　·　✧　　·　✦</div>
   </div>
+  
   <button class="gold-btn" id="cutBtn">🔪 &nbsp; CUT THE CAKE</button>
   <p class="tiny-note">Tap the knife when you're ready</p>
+  
+  <!-- Crackers background -->
+  <div id="crackersBg" class="crackers-bg"></div>
+  
+  <!-- Hearts background -->
+  <div id="heartsBg" class="hearts-bg"></div>
+  
+  <!-- Confetti -->
   <div class="confetti" id="confetti"></div>
 </section>
 
