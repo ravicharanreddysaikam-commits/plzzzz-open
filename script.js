@@ -34,43 +34,59 @@ document.head.append(styleEl);
 // ===== BEGIN → Journey =====
 $('#beginBtn').addEventListener('click', () => go('journey'));
 
-// ===== Cinematic Zoom Sequence (FIXED) =====
-$('#zoomBtn').addEventListener('click', () => {
-  console.log('Zoom started'); // debug
+// ===== FIXED Cinematic Zoom Sequence =====
+const zoomBtn = document.getElementById('zoomBtn');
+if (zoomBtn) {
+  zoomBtn.addEventListener('click', function () {
+    console.log('✅ Zoom button clicked');
 
-  const globeWrap = $('#globeWrap');
-  const indiaSvg  = $('#indiaSvg');
-  const indiaPath = $('#indiaPath');
-  const tnDot     = $('#tnDot');
-  const tnLabel   = $('#tnLabel');
-  const pin       = $('#pin');
+    const earthLayer = document.getElementById('earthLayer');
+    const indiaSvg   = document.getElementById('indiaSvg');
+    const indiaPath  = document.getElementById('indiaPath');
+    const tnDot      = document.getElementById('tnDot');
+    const tnLabel    = document.getElementById('tnLabel');
+    const pin        = document.getElementById('pin');
 
-  // 1. Globe zooms in (scale up + fade)
-  globeWrap.classList.add('zoom');
+    if (!earthLayer) { console.error('❌ earthLayer not found'); return; }
 
-  // 2. India map draw (SVG stroke animation)
-  setTimeout(() => {
-    indiaSvg.classList.add('show');
-  }, 900);
+    // STEP 1: Globe zoom out (scale up + fade)
+    console.log('➡️ STEP 1: Globe zoom');
+    earthLayer.style.transform = 'scale(3)';
+    earthLayer.style.opacity = '0';
 
-  // 3. TN dot + label appear
-  setTimeout(() => {
-    tnDot.setAttribute('opacity', '1');
-    tnLabel.setAttribute('opacity', '1');
-    tnDot.style.transition = 'opacity .8s';
-    tnLabel.style.transition = 'opacity .8s';
-  }, 2200);
+    // STEP 2: Show India map + draw border
+    setTimeout(function () {
+      console.log('➡️ STEP 2: India map draw');
+      indiaSvg.style.opacity = '1';
+      indiaPath.style.strokeDashoffset = '0';
+    }, 900);
 
-  // 4. Pin drop
-  setTimeout(() => {
-    pin.classList.add('show');
-  }, 2700);
+    // STEP 3: TN dot + label
+    setTimeout(function () {
+      console.log('➡️ STEP 3: TN dot + label');
+      tnDot.setAttribute('opacity', '1');
+      tnLabel.setAttribute('opacity', '1');
+    }, 2200);
 
-  // 5. Go to Birth scene (with fade)
-  setTimeout(() => {
-    go('birth');
-  }, 3800);
-});
+    // STEP 4: Pin drop
+    setTimeout(function () {
+      console.log('➡️ STEP 4: Pin drop');
+      pin.style.opacity = '1';
+    }, 2800);
+
+    // STEP 5: Go to Birth scene
+    setTimeout(function () {
+      console.log('➡️ STEP 5: Transition to Birth');
+      document.querySelectorAll('.scene').forEach(function (s) {
+        s.classList.toggle('active', s.id === 'birth');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 4000);
+  });
+} else {
+  console.error('❌ zoomBtn not found in DOM');
+}
+
 
 // ===== Data-next buttons =====
 $$('[data-next]').forEach(btn => {
