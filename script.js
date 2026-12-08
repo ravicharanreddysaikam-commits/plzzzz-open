@@ -34,7 +34,7 @@ document.head.append(styleEl);
 // ===== BEGIN → Journey =====
 $('#beginBtn').addEventListener('click', () => go('journey'));
 
-// ===== Cinematic Zoom Sequence (FINAL) =====
+// ===== Cinematic Zoom Sequence (FINAL with TN Zoom → Birth) =====
 const zoomBtn = document.getElementById('zoomBtn');
 if (zoomBtn) {
   zoomBtn.addEventListener('click', function () {
@@ -78,42 +78,92 @@ if (zoomBtn) {
       if (pin) pin.style.opacity = '1';
     }, 3200);
 
-    // STEP 5: Fade out → Birth
+    // STEP 5: ZOOM INTO TAMIL NADU
     setTimeout(function () {
-      console.log('➡️ STEP 5: Transition to Birth');
+      console.log('➡️ STEP 5: Zoom into Tamil Nadu');
       if (stage) {
-        stage.style.transition = 'opacity .8s ease';
+        stage.style.transition = 'transform 2s cubic-bezier(.6,0,.4,1), opacity 1.5s ease';
+        stage.style.transformOrigin = '41% 85%'; // TN dot position
+        stage.style.transform = 'scale(4)';
+      }
+      // Fade out label so it doesn't zoom huge
+      if (tnLabel) {
+        tnLabel.style.transition = 'opacity .5s ease';
+        tnLabel.style.opacity = '0';
+      }
+      // Brighten TN dot
+      if (tnDot) {
+        tnDot.setAttribute('r', '12');
+        tnDot.style.filter = 'drop-shadow(0 0 25px #ffd47a)';
+      }
+      // Fade out pin
+      if (pin) {
+        pin.style.transition = 'opacity .5s ease';
+        pin.style.opacity = '0';
+      }
+    }, 3800);
+
+    // STEP 6: Fade to black
+    setTimeout(function () {
+      console.log('➡️ STEP 6: Fade to black');
+      if (stage) {
+        stage.style.transition = 'opacity 1s ease';
         stage.style.opacity = '0';
       }
       if (copy) {
         copy.style.transition = 'opacity .8s ease';
         copy.style.opacity = '0';
       }
+      // Body fade to pure black
+      document.body.style.transition = 'background 1s ease';
+      document.body.style.background = '#000';
+    }, 5200);
 
+    // STEP 7: Switch to Birth scene
+    setTimeout(function () {
+      console.log('➡️ STEP 7: Birth scene');
+      document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+      const birthScene = document.getElementById('birth');
+      if (birthScene) birthScene.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Reset for replay
       setTimeout(function () {
-        document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
-        const birthScene = document.getElementById('birth');
-        if (birthScene) birthScene.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-
-        // Reset for replay
-        setTimeout(function () {
-          if (earthLayer) {
-            earthLayer.style.transform = '';
-            earthLayer.style.opacity = '';
-          }
-          if (indiaMapImg) indiaMapImg.style.opacity = '0';
-          if (tnDot) tnDot.setAttribute('opacity', '0');
-          if (tnLabel) tnLabel.setAttribute('opacity', '0');
-          if (pin) pin.style.opacity = '0';
-          if (stage) stage.style.opacity = '';
-          if (copy) copy.style.opacity = '';
-          zoomBtn.disabled = false;
-          zoomBtn.style.opacity = '';
-          zoomBtn.style.pointerEvents = '';
-        }, 1200);
-      }, 900);
-    }, 3800);
+        document.body.style.background = '';
+        document.body.style.transition = '';
+        if (earthLayer) {
+          earthLayer.style.transform = '';
+          earthLayer.style.opacity = '';
+        }
+        if (indiaMapImg) indiaMapImg.style.opacity = '0';
+        if (tnDot) {
+          tnDot.setAttribute('opacity', '0');
+          tnDot.setAttribute('r', '6');
+          tnDot.style.filter = 'drop-shadow(0 0 8px #ffd47a)';
+        }
+        if (tnLabel) {
+          tnLabel.setAttribute('opacity', '0');
+          tnLabel.style.opacity = '';
+        }
+        if (pin) {
+          pin.style.opacity = '0';
+          pin.style.transition = '';
+        }
+        if (stage) {
+          stage.style.opacity = '';
+          stage.style.transform = '';
+          stage.style.transition = '';
+          stage.style.transformOrigin = '';
+        }
+        if (copy) {
+          copy.style.opacity = '';
+          copy.style.transition = '';
+        }
+        zoomBtn.disabled = false;
+        zoomBtn.style.opacity = '';
+        zoomBtn.style.pointerEvents = '';
+      }, 1500);
+    }, 6300);
   });
 }
 
