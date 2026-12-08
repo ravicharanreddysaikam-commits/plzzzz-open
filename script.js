@@ -67,14 +67,9 @@ function createRose(initial){
 function setupBeachBackground(){
   const bookScene = document.getElementById('book');
   if (!bookScene) return;
-  
   console.log('🏖️ Setting up beach background...');
-  
-  // FORCE BEACH BACKGROUND
   bookScene.style.background = 'linear-gradient(180deg, #87CEEB 0%, #B0E0E6 25%, #F0E68C 50%, #FFE4B5 60%, #4682B4 70%, #2E5C8A 100%)';
   bookScene.style.backgroundColor = '#87CEEB';
-  
-  // Water drops
   const drops = document.getElementById('waterDrops');
   if (drops && drops.children.length === 0) {
     for (let i = 0; i < 30; i++) {
@@ -87,14 +82,13 @@ function setupBeachBackground(){
       drops.appendChild(drop);
     }
   }
-  
   console.log('✅ Beach ready!');
 }
 
 // ===== BEGIN =====
 $('#beginBtn').addEventListener('click', () => go('journey'));
 
-// ===== ZOOM SEQUENCE (MAP — SAME) =====
+// ===== ZOOM SEQUENCE =====
 const zoomBtn = document.getElementById('zoomBtn');
 if (zoomBtn) {
   zoomBtn.addEventListener('click', function () {
@@ -432,4 +426,92 @@ if (bookImageWrap) {
 }
 
 let autoHeartInterval = null;
-const book
+const bookSceneEl = $('#book');
+if (bookSceneEl) {
+  new MutationObserver(() => {
+    if (bookSceneEl.classList.contains('active')) {
+      showPage();
+      if (!autoHeartInterval) {
+        autoHeartInterval = setInterval(() => {
+          if (!bookHearts) return;
+          const heart = document.createElement('i');
+          heart.textContent = '❤';
+          heart.style.left = Math.random()*100+'%';
+          heart.style.bottom = '0';
+          heart.style.top = 'auto';
+          heart.style.fontSize = (12+Math.random()*12)+'px';
+          heart.style.color = ['#ff6b9d','#ff1493','#ffb6c1','#ff69b4','#d9bd80'][Math.floor(Math.random()*5)];
+          heart.style.setProperty('--hx',(Math.random()-.5)*40+'px');
+          heart.style.animation = 'bookHeartFloat 3s ease-out forwards';
+          bookHearts.appendChild(heart);
+          setTimeout(()=>heart.remove(), 3000);
+        }, 800);
+      }
+    } else {
+      if (autoHeartInterval) { clearInterval(autoHeartInterval); autoHeartInterval = null; }
+    }
+  }).observe(bookSceneEl, {attributes:true, attributeFilter:['class']});
+}
+
+$('#prevPage').addEventListener('click', ()=>{ if(page>1){page--; showPage();} });
+$('#nextPage').addEventListener('click', ()=>{ if(page<20){page++; showPage();} });
+$('#futureBtn').addEventListener('click', ()=>go('future'));
+
+// ===== LETTER HEARTS =====
+const letterHearts = $('#letterHearts');
+let letterHeartInterval = null;
+const letterSceneEl = $('#letter');
+if (letterSceneEl) {
+  new MutationObserver(() => {
+    if (letterSceneEl.classList.contains('active')) {
+      if (!letterHeartInterval) {
+        letterHeartInterval = setInterval(() => {
+          if (!letterHearts) return;
+          const heart = document.createElement('i');
+          heart.textContent = '❤';
+          heart.style.left = Math.random()*100+'%';
+          heart.style.bottom = '0';
+          heart.style.color = ['#ff6b9d','#ff1493','#ffb6c1','#ff69b4','#d9bd80'][Math.floor(Math.random()*5)];
+          heart.style.animationDuration = (3+Math.random()*3)+'s';
+          letterHearts.appendChild(heart);
+          setTimeout(()=>heart.remove(), 4000);
+        }, 600);
+      }
+    } else {
+      if (letterHeartInterval) { clearInterval(letterHeartInterval); letterHeartInterval = null; }
+    }
+  }).observe(letterSceneEl, {attributes:true, attributeFilter:['class']});
+}
+
+// ===== RESTART =====
+$('#restart').addEventListener('click', () => {
+  page = 1;
+  if (cakeEl) cakeEl.classList.remove('cake-cut');
+  if ($('#confetti')) $('#confetti').innerHTML = '';
+  $('#futureBtn').classList.add('hidden');
+  stopCrackers();
+  stopPetals();
+  document.body.classList.remove('royal-bg-active');
+  go('welcome');
+});
+
+// ===== AUDIO =====
+let audio = null, playing = false;
+$('#soundToggle').addEventListener('click', async () => {
+  if (!audio) {
+    audio = new Audio('assets/audio/ambient.mp3');
+    audio.loop = true;
+    audio.volume = .32;
+  }
+  try {
+    if (!playing) {
+      await audio.play(); playing = true;
+      $('#soundToggle span').textContent = 'Sound on';
+    } else {
+      audio.pause(); playing = false;
+      $('#soundToggle span').textContent = 'Sound off';
+    }
+  } catch(e) {
+    $('#soundToggle span').textContent = 'Add ambient.mp3';
+  }
+});
