@@ -8,8 +8,10 @@ function go(id){
   window.scrollTo({top:0, behavior:'smooth'});
   if (['timeline','book','future','letter','finale'].includes(id)) {
     document.body.classList.add('royal-bg-active');
+    startPetals();
   } else {
     document.body.classList.remove('royal-bg-active');
+    stopPetals();
   }
 }
 
@@ -26,6 +28,40 @@ function go(id){
 const styleEl = document.createElement('style');
 styleEl.textContent = '@keyframes twinkle{to{opacity:.08;transform:scale(.5)}}';
 document.head.append(styleEl);
+
+// ===== ROSE PETALS =====
+const petalsBg = $('#petalsBg');
+let petalInterval = null;
+
+function startPetals(){
+  if (!petalsBg) return;
+  petalsBg.classList.add('active');
+  if (petalInterval) return;
+  // Spawn petals
+  for (let i = 0; i < 20; i++) createRose(true);
+  petalInterval = setInterval(() => createRose(false), 800);
+}
+
+function stopPetals(){
+  if (!petalsBg) return;
+  petalsBg.classList.remove('active');
+  if (petalInterval) { clearInterval(petalInterval); petalInterval = null; }
+  petalsBg.innerHTML = '';
+}
+
+function createRose(initial){
+  if (!petalsBg) return;
+  const rose = document.createElement('div');
+  rose.className = 'rose';
+  rose.style.left = Math.random() * 100 + '%';
+  const size = 14 + Math.random() * 22;
+  rose.style.width = size + 'px';
+  rose.style.height = size + 'px';
+  rose.style.animationDuration = (8 + Math.random() * 8) + 's';
+  rose.style.animationDelay = initial ? (Math.random() * 6) + 's' : '0s';
+  petalsBg.appendChild(rose);
+  setTimeout(() => rose.remove(), 16000);
+}
 
 // ===== BEGIN =====
 $('#beginBtn').addEventListener('click', () => go('journey'));
@@ -432,6 +468,7 @@ $('#restart').addEventListener('click', () => {
   if ($('#confetti')) $('#confetti').innerHTML = '';
   $('#futureBtn').classList.add('hidden');
   stopCrackers();
+  stopPetals();
   document.body.classList.remove('royal-bg-active');
   go('welcome');
 });
