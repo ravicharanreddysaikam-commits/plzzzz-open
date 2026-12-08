@@ -229,4 +229,48 @@ body{position:relative}
 .future-copy,.final-copy{font:19px/1.8 'Cormorant Garamond';color:#bdb4c7;margin:30px 0 38px}
 
 /* Letter */
-.letter-card{width:min(650px,100%);background:#eee6d8;color:#332936;text-align:left;padding:clamp(25
+.letter-card{width:min(650px,100%);background:#eee6d8;color:#332936;text-align:left;padding:clamp(25px,5vw,55px);box-shadow:0 25px 90px #0008;position:relative}
+.letter-top{font-size:8px;letter-spacing:.25em;color:#8e7350;border-bottom:1px solid #cbb99f;padding-bottom:15px}
+.letter-top span{float:right}
+.letter-card h2{font:42px 'Cormorant Garamond';margin:28px 0 18px}
+.letter-card p{font:16px/1.8 'Cormorant Garamond';margin:0 0 15px}
+.letter-sign{font:14px/1.6 'Cormorant Garamond';margin-top:25px;color:#6e5964}
+.letter-sign em{color:#9b7547}
+.letter-scene .gold-btn{margin-top:30px}
+
+/* Finale */
+.finale-halo{position:absolute;width:420px;height:420px;border-radius:50%;background:#9b78ca18;filter:blur(70px)}
+.final-title,.final-copy,.final-wish,.signature,.finale .eyebrow,.restart{position:relative}
+.final-wish{font:20px 'Cormorant Garamond';color:#d8c9a7;margin-bottom:40px}
+.signature{font-size:9px;letter-spacing:.35em;color:#d9bd80}
+.signature span{margin-left:10px}
+.restart{margin-top:40px;color:#8e879a}
+
+/* Mobile */
+@media(max-width:700px){
+  .topbar{height:60px;padding:0 20px}
+  .top-note{font-size:7px}
+  .scene{padding:100px 22px 55px}
+  .hero-title{font-size:49px}
+  .orbit-art{margin-top:30px}
+  .journey-copy{margin-top:10px}
+  .timeline{grid-template-columns:repeat(2,1fr);gap:22px 16px;margin:30px 0}
+  .timeline-track{top:12px;bottom:15px;left:5px;width:1px;height:auto}
+  .timeline article{padding:0 0 0 24px}
+  .tl-dot{top:5px;left:0}
+  .timeline article b{font-size:20px}
+  .timeline h3{margin-top:5px}
+  .book-cover{height:340px}
+  .book-view{grid-template-columns:28px minmax(0,1fr) 28px;gap:6px}
+  .page{min-height:315px;padding:14px}
+  .page img,.photo-placeholder{height:220px}
+  .page-caption{font-size:18px}
+  .page-arrow{width:28px;height:28px}
+  .letter-card p{font-size:15px}
+  .birth-copy{font-size:17px}
+  .cake-wrap{transform:scale(.9)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
