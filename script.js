@@ -36,7 +36,7 @@ document.head.append(styleEl);
 const beginBtn = $('#beginBtn');
 if (beginBtn) beginBtn.addEventListener('click', () => go('journey'));
 
-// ===== Zoom sequence (MAP — SAME) =====
+// ===== Zoom sequence (MAP — SAME, NO CHANGE) =====
 const zoomBtn = document.getElementById('zoomBtn');
 if (zoomBtn) {
   zoomBtn.addEventListener('click', function () {
@@ -128,15 +128,165 @@ $$('[data-next]').forEach(btn => {
   btn.addEventListener('click', () => go(btn.dataset.next));
 });
 
-// ===== Cake logic (FINAL) =====
+// ===== REAL DIWALI CRACKERS (Canvas) =====
+const crackerCanvas = $('#crackerCanvas');
+let crackerCtx = null;
+let crackerParticles = [];
+let crackerAnimationId = null;
+let crackerActive = false;
+
+function initCrackerCanvas(){
+  if (!crackerCanvas) return;
+  crackerCanvas.style.display = 'block';
+  crackerCtx = crackerCanvas.getContext('2d');
+  resizeCrackerCanvas();
+  window.addEventListener('resize', resizeCrackerCanvas);
+}
+
+function resizeCrackerCanvas(){
+  if (!crackerCanvas) return;
+  crackerCanvas.width = window.innerWidth;
+  crackerCanvas.height = window.innerHeight;
+}
+
+class CrackerParticle {
+  constructor(x, y, color, type) {
+    this.x = x; this.y = y; this.color = color; this.type = type;
+    this.life = 1;
+    
+    if (type === 'rocket') {
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 0.6;
+      const speed = 7 + Math.random() * 4;
+      this.vx = Math.cos(angle) * speed;
+      this.vy = Math.sin(angle) * speed;
+      this.gravity = 0.12;
+      this.decay = 0.01;
+      this.size = 2 + Math.random() * 2;
+    } else if (type === 'spark') {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 2 + Math.random() * 7;
+      this.vx = Math.cos(angle) * speed;
+      this.vy = Math.sin(angle) * speed;
+      this.gravity = 0.1;
+      this.decay = 0.015 + Math.random() * 0.015;
+      this.size = 1.5 + Math.random() * 2.5;
+    } else if (type === 'fountain') {
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.0;
+      const speed = 5 + Math.random() * 5;
+      this.vx = Math.cos(angle) * speed;
+      this.vy = Math.sin(angle) * speed;
+      this.gravity = 0.18;
+      this.decay = 0.012;
+      this.size = 2 + Math.random() * 2.5;
+    } else if (type === 'chakra') {
+      const angle = Math.random() * Math.PI * 2;
+      this.vx = Math.cos(angle) * 3;
+      this.vy = Math.sin(angle) * 3;
+      this.gravity = 0.04;
+      this.decay = 0.008;
+      this.size = 2 + Math.random() * 2;
+      this.angle = angle;
+      this.spin = 0.08 + Math.random() * 0.08;
+      this.radius = 3 + Math.random() * 3;
+    }
+  }
+  
+  update() {
+    if (this.type === 'chakra') {
+      this.angle += this.spin;
+      this.vx = Math.cos(this.angle) * 3;
+      this.vy = Math.sin(this.angle) * 3;
+    }
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += this.gravity;
+    this.life -= this.decay;
+  }
+  
+  draw(ctx) {
+    if (this.life <= 0) return;
+    ctx.globalAlpha = Math.max(0, this.life);
+    ctx.fillStyle = this.color;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = 1;
+  }
+}
+
+const crackerColors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#ff9f1c', '#ff1493', '#d9bd80', '#f4d995', '#e2a7a6', '#b9a2d7', '#fff', '#ff4500', '#00ff88', '#ff69b4'];
+
+function spawnRocket(x, y) {
+  const color = crackerColors[Math.floor(Math.random() * crackerColors.length)];
+  for (let i = 0; i < 15; i++) {
+    crackerParticles.push(new CrackerParticle(x, y, color, 'rocket'));
+  }
+  setTimeout(() => {
+    burstAt(x + (Math.random() - 0.5) * 150, y - 250 - Math.random() * 150);
+  }, 700);
+}
+
+function burstAt(x, y) {
+  const color = crackerColors[Math.floor(Math.random() * crackerColors.length)];
+  const count = 60 + Math.floor(Math.random() * 40);
+  for (let i = 0; i < count; i++) {
+    crackerParticles.push(new CrackerParticle(x, y, color, 'spark'));
+  }
+}
+
+function spawnFountain(x, y) {
+  const color = crackerColors[Math.floor(Math.random() * crackerColors.length)];
+  for (let i = 0; i < 10; i++) {
+    crackerParticles.push(new CrackerParticle(x + (Math.random() - 0.5) * 40, y, color, 'fountain'));
+  }
+}
+
+function spawnChakra(x, y) {
+  const color = crackerColors[Math.floor(Math.random() * crackerColors.length)];
+  for (let i = 0; i < 25; i++) {
+    crackerParticles.push(new CrackerParticle(x, y, color, 'chakra'));
+  }
+}
+
+function animateCrackers() {
+  if (!crackerCtx) return;
+  crackerCtx.fillStyle = 'rgba(0,0,0,0.12)';
+  crackerCtx.fillRect(0, 0, crackerCanvas.width, crackerCanvas.height);
+  
+  crackerParticles = crackerParticles.filter(p => p.life > 0);
+  crackerParticles.forEach(p => { p.update(); p.draw(crackerCtx); });
+  
+  if (crackerActive && Math.random() < 0.1) {
+    const rand = Math.random();
+    const w = crackerCanvas.width, h = crackerCanvas.height;
+    if (rand < 0.4) spawnRocket(w * (0.1 + Math.random() * 0.8), h);
+    else if (rand < 0.7) spawnFountain(w * (0.1 + Math.random() * 0.8), h);
+    else spawnChakra(w * (0.2 + Math.random() * 0.6), h * (0.2 + Math.random() * 0.5));
+  }
+  
+  crackerAnimationId = requestAnimationFrame(animateCrackers);
+}
+
+function startCrackers() {
+  initCrackerCanvas();
+  crackerActive = true;
+  if (!crackerAnimationId) animateCrackers();
+}
+
+function stopCrackers() {
+  crackerActive = false;
+}
+
+// ===== Cake logic =====
 const cakePrompt = $('#cakePrompt');
 const flame = $('#flame');
-const crackersBg = $('#crackersBg');
 const heartsBg = $('#heartsBg');
 const roseGoldOverlay = $('#roseGoldOverlay');
 const friendQuote = $('#friendQuote');
 let candleTimer = null;
-let crackerInterval = null;
 let heartInterval = null;
 let quoteInterval = null;
 
@@ -153,13 +303,10 @@ let quoteIndex = 0;
 
 function startCakeSequence(){
   clearTimeout(candleTimer);
-  clearInterval(crackerInterval);
   clearInterval(heartInterval);
   clearInterval(quoteInterval);
-  
   if (!cakePrompt) return;
   cakePrompt.textContent = 'Close your eyes, make a wish…';
-  
   candleTimer = setTimeout(() => {
     if (flame) {
       flame.style.transition = 'opacity .5s ease, transform .5s ease';
@@ -170,39 +317,11 @@ function startCakeSequence(){
   }, 3000);
 }
 
-function createCrackers(){
-  if (!crackersBg) return;
-  crackersBg.innerHTML = '';
-  
-  const colors = ['#d9bd80', '#f4d995', '#e2a7a6', '#b9a2d7', '#ff6b6b', '#4ecdc4', '#ffe66d', '#ff9f1c', '#ff1493', '#fff'];
-  
-  for (let i = 0; i < 40; i++) {
-    const cracker = document.createElement('i');
-    const angle = (Math.PI * 2 / 40) * i;
-    const distance = 300 + Math.random() * 400;
-    const tx = Math.cos(angle) * distance;
-    const ty = Math.sin(angle) * distance;
-    
-    cracker.style.left = '50%';
-    cracker.style.top = '50%';
-    cracker.style.background = colors[Math.floor(Math.random() * colors.length)];
-    cracker.style.setProperty('--tx', tx + 'px');
-    cracker.style.setProperty('--ty', ty + 'px');
-    cracker.style.animationDelay = (Math.random() * 0.3) + 's';
-    cracker.style.width = (10 + Math.random() * 12) + 'px';
-    cracker.style.height = (10 + Math.random() * 12) + 'px';
-    
-    crackersBg.appendChild(cracker);
-  }
-}
-
 function createHearts(){
   if (!heartsBg) return;
   heartsBg.innerHTML = '';
-  
   const heartColors = ['#ffb6c1', '#ffc0cb', '#ff69b4', '#ff1493', '#db7093', '#d9bd80'];
-  
-  for (let i = 0; i < 25; i++) {
+  for (let i = 0; i < 20; i++) {
     const heart = document.createElement('i');
     heart.textContent = '❤';
     heart.style.left = Math.random() * 100 + '%';
@@ -211,7 +330,6 @@ function createHearts(){
     heart.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
     heart.style.animationDelay = (Math.random() * 4) + 's';
     heart.style.animationDuration = (3 + Math.random() * 3) + 's';
-    
     heartsBg.appendChild(heart);
   }
 }
@@ -220,10 +338,8 @@ function startQuotes(){
   if (!friendQuote || !roseGoldOverlay) return;
   roseGoldOverlay.classList.add('active');
   quoteIndex = 0;
-  
   friendQuote.textContent = friendQuotes[0];
   friendQuote.classList.add('show');
-  
   quoteInterval = setInterval(() => {
     friendQuote.classList.remove('show');
     setTimeout(() => {
@@ -263,37 +379,34 @@ if (cutBtn) {
       }
     }
 
-    if (crackersBg) {
-      crackersBg.classList.add('active');
-      createCrackers();
-      crackerInterval = setInterval(createCrackers, 1800);
-    }
+    // Real Diwali crackers
+    startCrackers();
     
+    // Hearts
     if (heartsBg) {
       heartsBg.classList.add('active');
       createHearts();
       heartInterval = setInterval(createHearts, 4000);
     }
     
-    setTimeout(() => {
-      startQuotes();
-    }, 1000);
+    // Rose gold + quotes after 1.5s
+    setTimeout(() => startQuotes(), 1500);
 
+    // 5s tarvata timeline — royal mode
     setTimeout(() => {
-      if (crackersBg) crackersBg.classList.remove('active');
+      stopCrackers();
       if (heartsBg) heartsBg.classList.remove('active');
       if (roseGoldOverlay) roseGoldOverlay.classList.remove('active');
       if (friendQuote) friendQuote.classList.remove('show');
-      clearInterval(crackerInterval);
       clearInterval(heartInterval);
       clearInterval(quoteInterval);
-      
+      if (crackerCanvas) crackerCanvas.style.display = 'none';
       go('timeline');
     }, 5000);
   });
 }
 
-// ===== Book logic =====
+// ===== Book logic (side-by-side + hearts on click) =====
 let page = 1;
 const captions = [
   'A little moment, a forever memory.',
@@ -303,23 +416,26 @@ const captions = [
   'A beautiful piece of you.'
 ];
 
+const bookImageWrap = $('#bookImageWrap');
+const bookHearts = $('#bookHearts');
+
 function showPage(){
-  const img = $('#memoryPhoto');
-  const placeholder = $('#photoPlaceholder');
+  const img = $('#bookImage');
+  const placeholder = $('#bookImagePlaceholder');
   if (!img) return;
-  $('#pageNumber').textContent = String(page).padStart(2,'0') + ' / 20';
+  $('#bookPageNum').textContent = String(page).padStart(2,'0') + ' / 20';
   $('#pageProgress').style.width = (page / 20 * 100) + '%';
-  $('#pageCaption').textContent = captions[(page - 1) % captions.length];
+  $('#bookCaption').textContent = captions[(page - 1) % captions.length];
 
   img.classList.remove('loaded');
   img.src = `assets/photos/${page}.jpg`;
   img.onload = () => {
     img.classList.add('loaded');
-    if (placeholder) placeholder.classList.add('hidden');
+    if (placeholder) placeholder.style.display = 'none';
   };
   img.onerror = () => {
     img.classList.remove('loaded');
-    if (placeholder) placeholder.classList.remove('hidden');
+    if (placeholder) placeholder.style.display = 'flex';
   };
 
   $('#prevPage').disabled = page === 1;
@@ -329,33 +445,66 @@ function showPage(){
   $('#futureBtn').classList.toggle('hidden', page !== 20);
 }
 
-const openBook = $('#openBook');
-if (openBook) {
-  openBook.addEventListener('click', () => {
-    openBook.classList.add('hidden');
-    $('#bookView').classList.remove('hidden');
-    showPage();
-  });
+// Hearts on image click
+function spawnBookHearts(e){
+  if (!bookHearts) return;
+  const rect = bookHearts.getBoundingClientRect();
+  const clickX = e.clientX - rect.left;
+  const clickY = e.clientY - rect.top;
+  
+  for (let i = 0; i < 12; i++) {
+    const heart = document.createElement('i');
+    heart.textContent = '❤';
+    heart.style.left = clickX + 'px';
+    heart.style.top = clickY + 'px';
+    heart.style.fontSize = (14 + Math.random() * 16) + 'px';
+    heart.style.color = ['#ff6b9d','#ff1493','#ffb6c1','#ff69b4','#d9bd80'][Math.floor(Math.random()*5)];
+    heart.style.setProperty('--hx', (Math.random() - 0.5) * 100 + 'px');
+    bookHearts.appendChild(heart);
+    setTimeout(() => heart.remove(), 2500);
+  }
 }
 
-const prevPage = $('#prevPage');
-if (prevPage) {
-  prevPage.addEventListener('click', () => {
-    if(page > 1){ page--; showPage(); }
-  });
+if (bookImageWrap) {
+  bookImageWrap.addEventListener('click', spawnBookHearts);
 }
 
-const nextPage = $('#nextPage');
-if (nextPage) {
-  nextPage.addEventListener('click', () => {
-    if(page < 20){ page++; showPage(); }
-  });
+// Auto hearts floating (even without click)
+let autoHeartInterval = null;
+function startAutoHearts(){
+  if (!bookHearts) return;
+  if (autoHeartInterval) return;
+  autoHeartInterval = setInterval(() => {
+    const heart = document.createElement('i');
+    heart.textContent = '❤';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.bottom = '0';
+    heart.style.top = 'auto';
+    heart.style.fontSize = (12 + Math.random() * 12) + 'px';
+    heart.style.color = ['#ff6b9d','#ff1493','#ffb6c1','#ff69b4','#d9bd80'][Math.floor(Math.random()*5)];
+    heart.style.setProperty('--hx', (Math.random() - 0.5) * 40 + 'px');
+    heart.style.animation = 'bookHeartFloat 3s ease-out forwards';
+    bookHearts.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }, 800);
 }
 
-const futureBtn = $('#futureBtn');
-if (futureBtn) {
-  futureBtn.addEventListener('click', () => go('future'));
+const bookSceneEl = $('#book');
+if (bookSceneEl) {
+  const bookObserver = new MutationObserver(() => {
+    if (bookSceneEl.classList.contains('active')) {
+      showPage();
+      startAutoHearts();
+    } else {
+      if (autoHeartInterval) { clearInterval(autoHeartInterval); autoHeartInterval = null; }
+    }
+  });
+  bookObserver.observe(bookSceneEl, {attributes: true, attributeFilter: ['class']});
 }
+
+$('#prevPage').addEventListener('click', () => { if(page > 1){ page--; showPage(); } });
+$('#nextPage').addEventListener('click', () => { if(page < 20){ page++; showPage(); } });
+$('#futureBtn').addEventListener('click', () => go('future'));
 
 // ===== Restart =====
 const restart = $('#restart');
@@ -364,9 +513,14 @@ if (restart) {
     page = 1;
     if (cakeEl) cakeEl.classList.remove('cake-cut');
     if ($('#confetti')) $('#confetti').innerHTML = '';
-    if ($('#openBook')) $('#openBook').classList.remove('hidden');
-    if ($('#bookView')) $('#bookView').classList.add('hidden');
     if ($('#futureBtn')) $('#futureBtn').classList.add('hidden');
+    stopCrackers();
+    if (crackerCanvas) crackerCanvas.style.display = 'none';
+    if (heartsBg) heartsBg.classList.remove('active');
+    if (roseGoldOverlay) roseGoldOverlay.classList.remove('active');
+    if (friendQuote) friendQuote.classList.remove('show');
+    clearInterval(heartInterval);
+    clearInterval(quoteInterval);
     go('welcome');
   });
 }
