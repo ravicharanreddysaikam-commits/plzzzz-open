@@ -3,8 +3,6 @@ const $ = s => document.querySelector(s);
 
 const $$ = s => [...document.querySelectorAll(s)];
 
-
-
 const scenes = $$('.scene');
 
 function go(id){
@@ -35,8 +33,6 @@ function go(id){
 
 }
 
-
-
 (function buildStarfield(){
 
   const root = $('#starfield');
@@ -61,13 +57,9 @@ styleEl.textContent = '@keyframes twinkle{to{opacity:.08;transform:scale(.5)}}';
 
 document.head.append(styleEl);
 
-
-
 const petalsBg = $('#petalsBg');
 
 let petalInterval = null;
-
-
 
 function startPetals(){
 
@@ -121,8 +113,6 @@ function createRose(initial){
 
 }
 
-
-
 function setupBeachBackground(){
 
   const bookScene = document.getElementById('book');
@@ -132,8 +122,6 @@ function setupBeachBackground(){
   bookScene.style.background = 'linear-gradient(180deg, #87CEEB 0%, #B0E0E6 25%, #F0E68C 50%, #FFE4B5 60%, #4682B4 70%, #2E5C8A 100%)';
 
   bookScene.style.backgroundColor = '#87CEEB';
-
-  
 
   const drops = document.getElementById('waterDrops');
 
@@ -159,8 +147,6 @@ function setupBeachBackground(){
 
   }
 
-  
-
   const screenDrops = document.getElementById('screenDrops');
 
   if (screenDrops && screenDrops.children.length === 0) {
@@ -183,11 +169,7 @@ function setupBeachBackground(){
 
 }
 
-
-
 $('#beginBtn').addEventListener('click', () => go('journey'));
-
-
 
 const zoomBtn = document.getElementById('zoomBtn');
 
@@ -215,21 +197,15 @@ if (zoomBtn) {
 
     if (!earthLayer) return;
 
-
-
     zoomBtn.disabled = true;
 
     zoomBtn.style.opacity = '.5';
 
     zoomBtn.style.pointerEvents = 'none';
 
-
-
     earthLayer.style.transform = 'scale(4)';
 
     earthLayer.style.opacity = '0';
-
-
 
     setTimeout(() => { if (indiaMapImg) indiaMapImg.style.opacity = '1'; }, 1200);
 
@@ -325,15 +301,11 @@ if (zoomBtn) {
 
 }
 
-
-
 $$('[data-next]').forEach(btn => {
 
   btn.addEventListener('click', () => go(btn.dataset.next));
 
 });
-
-
 
 // ===== REALISTIC FIREWORKS + WHITE FACE DOT REVEAL =====
 
@@ -360,8 +332,6 @@ let faceRevealStart = 0;
 let crackerWidth = window.innerWidth;
 
 let crackerHeight = window.innerHeight;
-
-
 
 function initCrackerCanvas(){
 
@@ -391,8 +361,6 @@ function initCrackerCanvas(){
 
 }
 
-
-
 function resizeCrackerCanvas(){
 
   if (!crackerCanvas) return;
@@ -407,11 +375,7 @@ function resizeCrackerCanvas(){
 
 }
 
-
-
 window.addEventListener('resize', resizeCrackerCanvas);
-
-
 
 const crackerColors = [
 
@@ -439,17 +403,11 @@ const crackerColors = [
 
 ];
 
-
-
 function randomFireworkColor(){
 
   return crackerColors[Math.floor(Math.random() * crackerColors.length)];
 
 }
-
-
-
-// Rocket travelling into the sky
 
 function spawnRocket(){
 
@@ -460,8 +418,6 @@ function spawnRocket(){
   const color = randomFireworkColor();
 
   const speed = 8 + Math.random() * 3;
-
-
 
   crackerRockets.push({
 
@@ -485,10 +441,6 @@ function spawnRocket(){
 
 }
 
-
-
-// Burst into a large spherical firework
-
 function createFireworkBurst(x, y, color){
 
   const count = 115 + Math.floor(Math.random() * 65);
@@ -497,15 +449,11 @@ function createFireworkBurst(x, y, color){
 
   const speed = 2.5 + Math.random() * 3.5;
 
-
-
   for(let i = 0; i < count; i++){
 
     const angle = (Math.PI * 2 * i / count) + angleOffset;
 
     const velocity = speed * (0.45 + Math.random() * 0.75);
-
-
 
     crackerParticles.push({
 
@@ -541,10 +489,6 @@ function createFireworkBurst(x, y, color){
 
   }
 
-
-
-  // Small secondary sparkle bursts
-
   if (Math.random() > 0.45){
 
     for(let i = 0; i < 28; i++){
@@ -552,8 +496,6 @@ function createFireworkBurst(x, y, color){
       const angle = Math.random() * Math.PI * 2;
 
       const velocity = 1.2 + Math.random() * 3;
-
-
 
       crackerParticles.push({
 
@@ -593,29 +535,19 @@ function createFireworkBurst(x, y, color){
 
 }
 
-
-
-// Rocket and firework trail drawing
-
 function drawRocket(rocket){
 
   const ctx = crackerCtx;
 
-
-
   rocket.trail.push({x:rocket.x, y:rocket.y});
 
   if (rocket.trail.length > 9) rocket.trail.shift();
-
-
 
   for(let i = 0; i < rocket.trail.length; i++){
 
     const point = rocket.trail[i];
 
     const alpha = i / rocket.trail.length;
-
-
 
     ctx.globalAlpha = alpha * 0.65;
 
@@ -632,8 +564,6 @@ function drawRocket(rocket){
     ctx.fill();
 
   }
-
-
 
   ctx.globalAlpha = 1;
 
@@ -653,17 +583,9 @@ function drawRocket(rocket){
 
 }
 
-
-
-// Update and draw fireworks
-
 function updateFireworks(){
 
   const ctx = crackerCtx;
-
-
-
-  // Launch rockets at regular intervals
 
   if (performance.now() - lastRocketTime > 320 && crackerActive){
 
@@ -673,10 +595,6 @@ function updateFireworks(){
 
   }
 
-
-
-  // Update rockets
-
   crackerRockets.forEach(rocket => {
 
     rocket.x += rocket.vx;
@@ -685,11 +603,7 @@ function updateFireworks(){
 
     rocket.vy += 0.035;
 
-
-
     drawRocket(rocket);
-
-
 
     if (rocket.y <= rocket.targetY || rocket.vy >= -1){
 
@@ -701,21 +615,13 @@ function updateFireworks(){
 
   });
 
-
-
   crackerRockets = crackerRockets.filter(rocket => rocket.life > 0);
-
-
-
-  // Update and draw firework sparks
 
   crackerParticles.forEach(p => {
 
     p.oldX = p.x;
 
     p.oldY = p.y;
-
-
 
     p.x += p.vx;
 
@@ -729,15 +635,9 @@ function updateFireworks(){
 
     p.twinkle += 0.15;
 
-
-
     if (p.life <= 0) return;
 
-
-
     const flicker = 0.65 + Math.sin(p.twinkle) * 0.35;
-
-
 
     ctx.globalAlpha = Math.max(0, p.life) * flicker;
 
@@ -749,8 +649,6 @@ function updateFireworks(){
 
     ctx.shadowColor = p.color;
 
-
-
     ctx.beginPath();
 
     ctx.moveTo(p.oldX, p.oldY);
@@ -758,8 +656,6 @@ function updateFireworks(){
     ctx.lineTo(p.x, p.y);
 
     ctx.stroke();
-
-
 
     ctx.fillStyle = '#ffffff';
 
@@ -771,8 +667,6 @@ function updateFireworks(){
 
   });
 
-
-
   crackerParticles = crackerParticles.filter(p => p.life > 0);
 
   ctx.globalAlpha = 1;
@@ -781,13 +675,7 @@ function updateFireworks(){
 
 }
 
-
-
 let lastRocketTime = 0;
-
-
-
-// White face particles
 
 function createFaceParticle(x, y, now){
 
@@ -819,23 +707,15 @@ function createFaceParticle(x, y, now){
 
 }
 
-
-
-// Draw the face using only white particles
-
 function revealPhotoInDots(){
 
   const img = new Image();
 
   img.src = 'assets/photos/1.jpg';
 
-
-
   img.onload = () => {
 
     if (!crackerActive) return;
-
-
 
     const off = document.createElement('canvas');
 
@@ -843,13 +723,7 @@ function revealPhotoInDots(){
 
     off.height = 210;
 
-
-
     const octx = off.getContext('2d');
-
-
-
-    // Crop a central upper portrait area to focus on the face
 
     const sourceWidth = img.width * 0.78;
 
@@ -858,8 +732,6 @@ function revealPhotoInDots(){
     const sourceX = (img.width - sourceWidth) / 2;
 
     const sourceY = img.height * 0.035;
-
-
 
     octx.drawImage(
 
@@ -883,11 +755,7 @@ function revealPhotoInDots(){
 
     );
 
-
-
     const imageData = octx.getImageData(0, 0, off.width, off.height).data;
-
-
 
     const maxWidth = Math.min(crackerWidth * 0.68, 440);
 
@@ -895,27 +763,17 @@ function revealPhotoInDots(){
 
     const scale = Math.min(maxWidth / off.width, maxHeight / off.height);
 
-
-
     const displayWidth = off.width * scale;
 
     const displayHeight = off.height * scale;
-
-
 
     const startX = (crackerWidth - displayWidth) / 2;
 
     const startY = (crackerHeight - displayHeight) / 2;
 
-
-
     const now = performance.now();
 
     faceRevealStart = now;
-
-
-
-    // Elliptical mask keeps the reveal focused on the face
 
     for(let y = 3; y < off.height; y += 2){
 
@@ -925,11 +783,7 @@ function revealPhotoInDots(){
 
         const dy = (y - off.height / 2) / (off.height * 0.48);
 
-
-
         if ((dx * dx) + (dy * dy) > 1) continue;
-
-
 
         const index = (y * off.width + x) * 4;
 
@@ -941,23 +795,13 @@ function revealPhotoInDots(){
 
         const alpha = imageData[index + 3];
 
-
-
         const brightness = (r + g + b) / 3;
 
-
-
-        // Skip transparent and very dark background pixels
-
         if (alpha < 100 || brightness < 32) continue;
-
-
 
         const targetX = startX + x * scale;
 
         const targetY = startY + y * scale;
-
-
 
         crackerParticles.push(
 
@@ -969,8 +813,6 @@ function revealPhotoInDots(){
 
     }
 
-
-
     if (crackerParticles.length === 0){
 
       finishCrackerSequence();
@@ -978,8 +820,6 @@ function revealPhotoInDots(){
     }
 
   };
-
-
 
   img.onerror = () => {
 
@@ -991,15 +831,14 @@ function revealPhotoInDots(){
 
 }
 
-
-
-// Face particle formation, hold and fade
+// ===== FIXED FACE PARTICLE FORMATION, HOLD AND FADE =====
 
 function updateFaceParticles(now){
 
   const ctx = crackerCtx;
 
-
+  // Wait until photo is loaded and face dots are created
+  if (!faceRevealStart || crackerParticles.length === 0) return;
 
   crackerParticles.forEach(p => {
 
@@ -1007,25 +846,11 @@ function updateFaceParticles(now){
 
     const progress = Math.min(1, elapsed / p.formationDuration);
 
-
-
-    // Smooth movement from scattered particles to the face
-
     const eased = 1 - Math.pow(1 - progress, 3);
-
-
-
-    const startX = p.x;
-
-    const startY = p.y;
-
-
 
     p.x += (p.targetX - p.x) * Math.min(1, 0.055 + eased * 0.12);
 
     p.y += (p.targetY - p.y) * Math.min(1, 0.055 + eased * 0.12);
-
-
 
     if (progress >= 1){
 
@@ -1035,29 +860,19 @@ function updateFaceParticles(now){
 
     }
 
-
-
-    // Hold the complete face for 10 seconds, then fade away
-
     const holdDuration = 10000;
 
     const fadeDuration = 1300;
 
     const fadeElapsed = elapsed - p.formationDuration - holdDuration;
 
-
-
     let opacity = 1;
-
-
 
     if (fadeElapsed > 0){
 
       opacity = Math.max(0, 1 - fadeElapsed / fadeDuration);
 
     }
-
-
 
     ctx.globalAlpha = opacity;
 
@@ -1067,8 +882,6 @@ function updateFaceParticles(now){
 
     ctx.shadowColor = '#ffffff';
 
-
-
     ctx.beginPath();
 
     ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
@@ -1077,17 +890,11 @@ function updateFaceParticles(now){
 
   });
 
-
-
   ctx.globalAlpha = 1;
 
   ctx.shadowBlur = 0;
 
-
-
   const totalDuration = 2200 + 10000 + 1300;
-
-
 
   if (now - faceRevealStart >= totalDuration){
 
@@ -1097,21 +904,13 @@ function updateFaceParticles(now){
 
 }
 
-
-
-// Called after the face disappears
-
 function finishCrackerSequence(){
 
   if (faceSequenceFinished) return;
 
-
-
   faceSequenceFinished = true;
 
   crackerActive = false;
-
-
 
   if (crackerAnimId){
 
@@ -1121,13 +920,9 @@ function finishCrackerSequence(){
 
   }
 
-
-
   crackerParticles = [];
 
   crackerRockets = [];
-
-
 
   if (crackerCtx){
 
@@ -1135,53 +930,31 @@ function finishCrackerSequence(){
 
   }
 
-
-
   if (crackerCanvas){
 
     crackerCanvas.style.display = 'none';
 
   }
 
-
-
   setTimeout(() => go('timeline'), 500);
 
 }
-
-
-
-// Main animation loop
 
 function animateCrackers(now){
 
   if (!crackerCtx || !crackerActive) return;
 
-
-
-  // Keep the background completely dark
-
   crackerCtx.fillStyle = '#000000';
 
   crackerCtx.fillRect(0, 0, crackerWidth, crackerHeight);
 
-
-
   const elapsed = now - crackerStartTime;
-
-
-
-  // First 6 seconds: fireworks only
 
   if (elapsed < 6000 && !faceRevealDone){
 
     updateFireworks();
 
   }
-
-
-
-  // At exactly 6 seconds: stop all fireworks and reveal face
 
   if (elapsed >= 6000 && !faceRevealDone){
 
@@ -1195,17 +968,11 @@ function animateCrackers(now){
 
   }
 
-
-
-  // After fireworks: only white face particles remain
-
   if (faceRevealDone && !faceSequenceFinished){
 
     updateFaceParticles(now);
 
   }
-
-
 
   if (crackerActive && !faceSequenceFinished){
 
@@ -1215,27 +982,21 @@ function animateCrackers(now){
 
 }
 
-
-
 function startCrackers(){
 
   stopCrackers();
 
-
-
   if (!crackerCanvas) return;
 
-
-
   initCrackerCanvas();
-
-
 
   crackerActive = true;
 
   faceRevealDone = false;
 
   faceSequenceFinished = false;
+
+  faceRevealStart = 0;
 
   crackerParticles = [];
 
@@ -1245,13 +1006,9 @@ function startCrackers(){
 
   lastRocketTime = 0;
 
-
-
   crackerAnimId = requestAnimationFrame(animateCrackers);
 
 }
-
-
 
 function stopCrackers(){
 
@@ -1261,13 +1018,11 @@ function stopCrackers(){
 
   faceSequenceFinished = false;
 
-
+  faceRevealStart = 0;
 
   crackerParticles = [];
 
   crackerRockets = [];
-
-
 
   if (crackerAnimId){
 
@@ -1277,15 +1032,11 @@ function stopCrackers(){
 
   }
 
-
-
   if (crackerCtx && crackerCanvas){
 
     crackerCtx.clearRect(0, 0, crackerWidth, crackerHeight);
 
   }
-
-
 
   if (crackerCanvas){
 
@@ -1295,8 +1046,6 @@ function stopCrackers(){
 
 }
 
-
-
 // ===== CANDLE BLOW SEQUENCE =====
 
 const cakePrompt = $('#cakePrompt');
@@ -1304,10 +1053,6 @@ const cakePrompt = $('#cakePrompt');
 const flame = $('#flame');
 
 let candleTimer = null;
-
-
-
-// Smoke effect styling
 
 const smokeStyle = document.createElement('style');
 
@@ -1361,17 +1106,11 @@ smokeStyle.textContent = `
 
 document.head.append(smokeStyle);
 
-
-
 function createCandleSmoke(){
 
   if (!flame) return;
 
-
-
   const rect = flame.getBoundingClientRect();
-
-
 
   for(let i = 0; i < 4; i++){
 
@@ -1385,8 +1124,6 @@ function createCandleSmoke(){
 
     smoke.style.animationDelay = (i * 0.13) + 's';
 
-
-
     document.body.appendChild(smoke);
 
     setTimeout(() => smoke.remove(), 1900);
@@ -1395,17 +1132,11 @@ function createCandleSmoke(){
 
 }
 
-
-
 function startCakeSequence(){
 
   clearTimeout(candleTimer);
 
-
-
   if (!cakePrompt) return;
-
-
 
   if (flame){
 
@@ -1417,23 +1148,13 @@ function startCakeSequence(){
 
   }
 
-
-
   cakePrompt.textContent = 'Close your eyes, make a wish…';
 
-
-
-  // Candle burns for 2 seconds
-
   candleTimer = setTimeout(() => {
-
-
 
     if (flame){
 
       createCandleSmoke();
-
-
 
       flame.style.transition = 'opacity .5s ease, transform .5s ease';
 
@@ -1443,21 +1164,15 @@ function startCakeSequence(){
 
     }
 
-
-
     if (cakePrompt){
 
       cakePrompt.textContent = 'Now, please cut the cake.';
 
     }
 
-
-
   }, 2000);
 
 }
-
-
 
 const cakeEl = $('#cake');
 
@@ -1471,23 +1186,15 @@ if (cakeEl) {
 
 }
 
-
-
 $('#cutBtn').addEventListener('click', () => {
 
   if (cakeEl.classList.contains('cake-cut')) return;
 
-
-
   clearTimeout(candleTimer);
-
-
 
   cakeEl.classList.add('cake-cut');
 
   cakePrompt.textContent = 'A sweet new chapter begins!';
-
-
 
   const confetti = $('#confetti');
 
@@ -1509,15 +1216,9 @@ $('#cutBtn').addEventListener('click', () => {
 
   }
 
-
-
-  // Start the 6-second fireworks + face particle sequence
-
   startCrackers();
 
 });
-
-
 
 let page = 1;
 
@@ -1534,8 +1235,6 @@ const captions = [
   'A beautiful piece of you.'
 
 ];
-
-
 
 function showPage(){
 
@@ -1567,8 +1266,6 @@ function showPage(){
 
   $('#nextPage').style.opacity = page === 20 ? .35 : 1;
 
-
-
   const futureBtn = $('#futureBtn');
 
   if (futureBtn) {
@@ -1594,8 +1291,6 @@ function showPage(){
   }
 
 }
-
-
 
 const bookHearts = $('#bookHearts');
 
@@ -1638,8 +1333,6 @@ if (bookImageWrap) {
   });
 
 }
-
-
 
 let autoHeartInterval = null;
 
@@ -1695,15 +1388,11 @@ if (bookSceneEl) {
 
 }
 
-
-
 $('#prevPage').addEventListener('click', ()=>{ if(page>1){page--; showPage();} });
 
 $('#nextPage').addEventListener('click', ()=>{ if(page<20){page++; showPage();} });
 
 $('#futureBtn').addEventListener('click', ()=>go('future'));
-
-
 
 const letterHearts = $('#letterHearts');
 
@@ -1753,8 +1442,6 @@ if (letterSceneEl) {
 
 }
 
-
-
 $('#restart').addEventListener('click', () => {
 
   page = 1;
@@ -1776,8 +1463,6 @@ $('#restart').addEventListener('click', () => {
   go('welcome');
 
 });
-
-
 
 let audio = null, playing = false;
 
