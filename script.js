@@ -725,111 +725,57 @@ function revealPhotoInDots(){
 
     const octx = off.getContext('2d');
 
-    const sourceWidth = img.width * 0.78;
+    // FACE-ONLY CROP
+const sourceX = 390;
+const sourceY = 420;
+const sourceWidth = 370;
+const sourceHeight = 300;
 
-    const sourceHeight = img.height * 0.76;
+// Keep the existing offscreen canvas dimensions
+off.width = 180;
+off.height = 210;
 
-    const sourceX = (img.width - sourceWidth) / 2;
+// Face and hair silhouette mask
+octx.save();
+octx.beginPath();
 
-    const sourceY = img.height * 0.035;
+octx.moveTo(42, 18);
+octx.quadraticCurveTo(55, 2, 82, 5);
+octx.quadraticCurveTo(115, 0, 130, 22);
+octx.quadraticCurveTo(145, 35, 140, 55);
 
-    octx.drawImage(
+// Hair on the right side
+octx.quadraticCurveTo(165, 65, 169, 92);
+octx.quadraticCurveTo(174, 115, 157, 137);
+octx.quadraticCurveTo(145, 151, 133, 151);
 
-      img,
+// Face outline
+octx.quadraticCurveTo(130, 178, 111, 194);
+octx.quadraticCurveTo(91, 207, 72, 199);
+octx.quadraticCurveTo(48, 190, 40, 166);
+octx.quadraticCurveTo(25, 145, 23, 111);
 
-      sourceX,
+// Left-side hair
+octx.quadraticCurveTo(10, 85, 22, 53);
+octx.quadraticCurveTo(27, 29, 42, 18);
 
-      sourceY,
+octx.closePath();
+octx.clip();
 
-      sourceWidth,
+// Draw only the cropped head area
+octx.drawImage(
+  img,
+  sourceX,
+  sourceY,
+  sourceWidth,
+  sourceHeight,
+  0,
+  0,
+  off.width,
+  off.height
+);
 
-      sourceHeight,
-
-      0,
-
-      0,
-
-      off.width,
-
-      off.height
-
-    );
-
-    const imageData = octx.getImageData(0, 0, off.width, off.height).data;
-
-    const maxWidth = Math.min(crackerWidth * 0.68, 440);
-
-    const maxHeight = Math.min(crackerHeight * 0.68, 490);
-
-    const scale = Math.min(maxWidth / off.width, maxHeight / off.height);
-
-    const displayWidth = off.width * scale;
-
-    const displayHeight = off.height * scale;
-
-    const startX = (crackerWidth - displayWidth) / 2;
-
-    const startY = (crackerHeight - displayHeight) / 2;
-
-    const now = performance.now();
-
-    faceRevealStart = now;
-
-    for(let y = 3; y < off.height; y += 2){
-
-      for(let x = 3; x < off.width; x += 2){
-
-        const dx = (x - off.width / 2) / (off.width * 0.43);
-
-        const dy = (y - off.height / 2) / (off.height * 0.48);
-
-        if ((dx * dx) + (dy * dy) > 1) continue;
-
-        const index = (y * off.width + x) * 4;
-
-        const r = imageData[index];
-
-        const g = imageData[index + 1];
-
-        const b = imageData[index + 2];
-
-        const alpha = imageData[index + 3];
-
-        const brightness = (r + g + b) / 3;
-
-        if (alpha < 100 || brightness < 32) continue;
-
-        const targetX = startX + x * scale;
-
-        const targetY = startY + y * scale;
-
-        crackerParticles.push(
-
-          createFaceParticle(targetX, targetY, now)
-
-        );
-
-      }
-
-    }
-
-    if (crackerParticles.length === 0){
-
-      finishCrackerSequence();
-
-    }
-
-  };
-
-  img.onerror = () => {
-
-    console.error('Could not load assets/photos/1.jpg');
-
-    finishCrackerSequence();
-
-  };
-
-}
+octx.restore();
 
 // ===== FIXED FACE PARTICLE FORMATION, HOLD AND FADE =====
 
