@@ -42,19 +42,30 @@ body{position:relative}
 .bottom-hint{position:absolute;bottom:32px;font-size:8px;letter-spacing:.25em;color:#797286}
 .bottom-hint span{color:#d9bd80;margin-left:8px}
 
-/* Journey / Globe */
-/* ===== Globe ===== */
-.globe-wrap{
+/* ===== Journey / Globe (FIXED) ===== */
+.journey-copy{
+  position:relative;
+  z-index:5;
+  max-width:530px;
+  transition:opacity .8s ease;
+}
+.cosmos-stage{
+  position:relative;
+  width:min(76vw,440px);
+  height:min(76vw,440px);
+  margin:25px auto 0;
+  display:grid;
+  place-items:center;
+  transition:opacity .8s ease;
+  overflow:hidden;
+}
+#earthLayer{
   position:absolute;
   inset:0;
   display:grid;
   place-items:center;
   z-index:2;
-  transition:1.4s cubic-bezier(.6,0,.4,1);
-}
-.globe-wrap.zoom{
-  transform:scale(2.6);
-  opacity:0;
+  transition:transform 1.6s cubic-bezier(.6,0,.4,1), opacity 1.6s ease;
 }
 .earth{
   width:66%;
@@ -65,13 +76,30 @@ body{position:relative}
   background:radial-gradient(circle at 32% 27%,#8bc3cf 0,#27617b 28%,#10203c 68%,#050711 100%);
   box-shadow:0 0 50px #3c9acb66,0 0 130px #6541a866,inset -35px -22px 45px #030611;
 }
-.earth-land{position:absolute;inset:0;background:radial-gradient(ellipse at 32% 35%,#7d9d69 0 8%,transparent 9%),radial-gradient(ellipse at 60% 58%,#79936a 0 14%,transparent 15%),radial-gradient(ellipse at 43% 73%,#a3a078 0 5%,transparent 6%);filter:blur(5px);opacity:.9}
-.earth-shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff22 48%,transparent 63%);animation:shine 5s infinite}
+.earth-land{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 32% 35%,#7d9d69 0 8%,transparent 9%),
+             radial-gradient(ellipse at 60% 58%,#79936a 0 14%,transparent 15%),
+             radial-gradient(ellipse at 43% 73%,#a3a078 0 5%,transparent 6%);
+  filter:blur(5px);
+  opacity:.9;
+}
+.earth-shine{
+  position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 35%,#ffffff22 48%,transparent 63%);
+  animation:shine 5s infinite;
+}
 @keyframes shine{50%{transform:translateX(25%)}}
-.earth-glow{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:#5a8cdd25;filter:blur(35px);z-index:1}
-
-/* ===== India SVG ===== */
-.india-svg{
+.earth-glow{
+  position:absolute;
+  width:80%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#5a8cdd25;
+  filter:blur(35px);
+  z-index:1;
+}
+#indiaSvg{
   position:absolute;
   inset:0;
   width:100%;
@@ -79,30 +107,38 @@ body{position:relative}
   padding:8%;
   pointer-events:none;
   opacity:0;
-  transition:opacity .8s ease;
+  transition:opacity 1s ease;
   z-index:3;
 }
-.india-svg.show{opacity:1}
-.india-svg path{
+#indiaPath{
   stroke-dasharray:1500;
   stroke-dashoffset:1500;
   filter:drop-shadow(0 0 8px #d9bd80aa);
+  transition:stroke-dashoffset 2.2s ease-in-out;
 }
-.india-svg.show path{
-  animation:drawIndia 2.2s ease-in-out forwards;
+#tnDot, #tnLabel{
+  transition:opacity .8s ease;
 }
-@keyframes drawIndia{
-  to{stroke-dashoffset:0}
+#pin{
+  position:absolute;
+  top:40%;
+  left:58%;
+  font-size:8px;
+  letter-spacing:.2em;
+  color:#f4dfac;
+  opacity:0;
+  transition:opacity 1s ease;
+  z-index:4;
 }
-#tnDot{filter:drop-shadow(0 0 6px #ffd47a)}
-#tnLabel{font-family:Manrope,sans-serif}
+.zoom-label{
+  position:absolute;
+  bottom:5%;
+  font-size:9px;
+  letter-spacing:.24em;
+  color:#cdbb92;
+  z-index:4;
+}
 
-/* Pin */
-.pin{position:absolute;top:40%;left:58%;font-size:8px;letter-spacing:.2em;color:#f4dfac;opacity:0;transition:1s;z-index:4}
-.pin.show{opacity:1}
-.pin i{display:block;width:9px;height:9px;border-radius:50%;background:#f8d78e;box-shadow:0 0 0 8px #f8d78e22,0 0 25px #f8d78e;animation:pinPulse 1.5s infinite}
-@keyframes pinPulse{50%{box-shadow:0 0 0 14px #f8d78e00,0 0 30px #f8d78e}}
-.zoom-label{position:absolute;bottom:5%;font-size:9px;letter-spacing:.24em;color:#cdbb92;z-index:4}
 /* Birth */
 .birth{background:radial-gradient(ellipse at 50% 45%,#211b3b 0,#090713 62%)}
 .date-large{font:400 clamp(48px,9vw,100px) 'Cormorant Garamond';letter-spacing:.06em}
