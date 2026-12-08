@@ -7,14 +7,12 @@ body{position:relative}
 @keyframes stars{to{background-position:240px 220px}}
 #starfield{position:fixed;inset:0;pointer-events:none;z-index:0;transition:opacity 2s ease}
 
-/* ROSE PETALS */
 .petals-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:0;transition:opacity 2s ease}
 .petals-bg.active{opacity:1}
 .petals-bg .rose{position:absolute;width:22px;height:22px;background:radial-gradient(circle at 30% 30%, #ffc0cb, #ff69b4 60%, #c2185b);border-radius:50% 50% 50% 0;transform:rotate(-45deg);opacity:.85;animation:roseFall linear infinite;box-shadow:0 0 10px rgba(255,105,180,.4)}
 .petals-bg .rose::after{content:'';position:absolute;inset:4px;background:radial-gradient(circle at 30% 30%, #ffd1dc, #ff1493 70%);border-radius:50% 50% 50% 0}
 @keyframes roseFall{0%{transform:translateY(-10vh) rotate(0deg);opacity:0}10%{opacity:.85}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
 
-/* Topbar */
 .topbar{position:fixed;z-index:30;top:0;left:0;width:100%;height:72px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:linear-gradient(#05040ec9,transparent);letter-spacing:.18em;font-size:9px;transition:background 2s ease}
 .monogram{font:700 22px 'Cormorant Garamond';letter-spacing:.1em;color:#f7f0e4}
 .top-note{color:#a9a1b8}
@@ -42,7 +40,6 @@ body{position:relative}
 .bottom-hint{position:absolute;bottom:32px;font-size:8px;letter-spacing:.25em;color:#797286}
 .bottom-hint span{color:#d9bd80;margin-left:8px}
 
-/* Journey / Globe (SAME) */
 .journey-copy{position:relative;z-index:5;max-width:530px;transition:opacity .8s ease}
 .cosmos-stage{position:relative;width:min(76vw,440px);height:min(76vw,440px);margin:25px auto 0;display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease;z-index:1}
 #earthLayer{position:absolute;inset:0;display:grid;place-items:center;z-index:2;transition:transform 1.6s cubic-bezier(.6,0,.4,1), opacity 1.6s ease}
@@ -57,7 +54,6 @@ body{position:relative}
 #pin i{display:block;width:9px;height:9px;border-radius:50%;background:#f8d78e;box-shadow:0 0 0 8px #f8d78e22,0 0 25px #f8d78e}
 .zoom-label{position:absolute;bottom:5%;font-size:9px;letter-spacing:.24em;color:#cdbb92;z-index:4}
 
-/* Birth */
 .birth{background:radial-gradient(ellipse at 50% 45%,#211b3b 0,#090713 62%)}
 .date-large{font:400 clamp(48px,9vw,100px) 'Cormorant Garamond';letter-spacing:.06em}
 .date-large span{color:#d9bd80}
@@ -69,7 +65,6 @@ body{position:relative}
 .text-next:hover{letter-spacing:.3em}
 .text-next span{margin-left:15px}
 
-/* Greeting */
 .greeting-orb{font-size:50px;color:#e5cb8c;text-shadow:0 0 40px #d9bd80;margin:10px}
 .greeting-title{font-size:clamp(56px,9vw,100px)}
 .name-reveal{display:inline-block;animation:namePop 1.4s cubic-bezier(.2,.8,.3,1) both;background:linear-gradient(120deg,#e4cc91,#b18b4f,#e4cc91);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
@@ -77,7 +72,6 @@ body{position:relative}
 .birthday-line{font:26px 'Cormorant Garamond';margin:8px}
 .happy{font-size:10px;letter-spacing:.35em;color:#d9bd80;margin:28px 0 35px}
 
-/* Cake */
 .cake-wrap{position:relative;width:230px;height:205px;margin:18px 0 28px;transition:1s}
 .cake-plate{position:absolute;bottom:15px;left:10px;width:210px;height:25px;border-radius:50%;background:linear-gradient(#e8dfd4,#827b82);box-shadow:0 15px 25px #0008}
 .cake-body{position:absolute;bottom:35px;left:35px;width:160px;height:95px;border-radius:15px 15px 24px 24px;background:linear-gradient(90deg,#8d4c68,#e2a7a6 45%,#a45676);box-shadow:inset -15px 0 22px #51243e;transition:1s;transform-origin:bottom center}
@@ -95,12 +89,10 @@ body{position:relative}
 .cake-cut .flame{opacity:0;transform:scale(0)}
 .cake-cut .candle{transform:rotate(-10deg) translateX(20px) translateY(5px)}
 
-/* Confetti */
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
 .confetti i{position:absolute;width:6px;height:10px;background:#d9bd80;animation:fall 2.5s ease-out forwards}
 @keyframes fall{to{transform:translateY(90vh) rotate(500deg);opacity:0}}
 
-/* ROYAL MODE */
 body.royal-bg-active{background:linear-gradient(135deg,#2a0e1a 0%,#4a1a2a 50%,#2a0e1a 100%) !important;transition:background 2s ease}
 body.royal-bg-active #stars,body.royal-bg-active #starfield{opacity:0 !important}
 body.royal-bg-active #petalsBg.active{opacity:1}
@@ -119,7 +111,6 @@ body.royal-bg-active #petalsBg.active{opacity:1}
 .royal-mode .signature{color:#e8c9a0}
 .royal-mode .restart{color:#c9a0a8}
 
-/* Book */
 .book-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;width:min(950px,100%);margin:30px auto 0;align-items:stretch}
 .book-side-left{position:relative}
 .book-image-wrap{position:relative;background:#fff5f5;border:2px solid #ffb6c1;border-radius:8px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);cursor:pointer;transition:transform .3s ease;overflow:hidden;min-height:420px;display:flex;align-items:center;justify-content:center}
@@ -144,7 +135,6 @@ body.royal-bg-active #petalsBg.active{opacity:1}
 .book-progress span{display:block;height:100%;width:5%;background:#4682B4;transition:width .3s}
 .book-help{font-size:9px;color:#2E5C8A;letter-spacing:.1em}
 
-/* Letter hearts */
 .letter-card{position:relative;overflow:hidden;background:#fff5f5;color:#4a1a2a;border:1px solid #ffb6c1}
 .letter-hearts{position:absolute;inset:0;pointer-events:none;z-index:2}
 .letter-hearts i{position:absolute;font-size:16px;color:#ff6b9d;animation:letterHeartFloat 4s ease-in infinite;opacity:.6}
@@ -153,7 +143,6 @@ body.royal-bg-active #petalsBg.active{opacity:1}
 .letter-card h2 em{color:#c2185b}
 .letter-sign em{color:#c2185b}
 
-/* BEACH BACKGROUND */
 #book.book-scene.active,
 body.royal-bg-active #book.book-scene.active,
 body.royal-bg-active #book.book-scene.royal-mode.active,
@@ -165,7 +154,6 @@ body.royal-bg-active #book.book-scene.royal-mode.active,
   overflow:hidden;
 }
 
-/* Beach waves */
 #book.book-scene.active::before{
   content:'' !important;position:absolute !important;bottom:0 !important;left:0 !important;
   width:100% !important;height:40% !important;
@@ -181,21 +169,17 @@ body.royal-bg-active #book.book-scene.royal-mode.active,
 @keyframes waves{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.05)}}
 @keyframes waveScroll{0%{transform:translateX(0)}100%{transform:translateX(25%)}}
 
-/* Water drops */
 #book.book-scene.active .water-drops{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 #book.book-scene.active .water-drops i{position:absolute;width:4px;height:12px;background:radial-gradient(circle,#ffffff 0%,#87CEEB 50%,transparent 100%);border-radius:50%;bottom:-20px;animation:dropUp linear infinite;opacity:.8}
 @keyframes dropUp{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.8}90%{opacity:.8}100%{transform:translateY(-110vh) scale(.6);opacity:0}}
 
-/* 6 drops on screen */
 #book.book-scene.active .screen-drops{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
 #book.book-scene.active .screen-drops i{position:absolute;width:8px;height:14px;background:radial-gradient(circle,#ffffff 0%,#87CEEB 50%,transparent 100%);border-radius:50%;top:-20px;animation:dropDown linear infinite;opacity:.7}
 @keyframes dropDown{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.7}90%{opacity:.7}100%{transform:translateY(110vh) scale(.8);opacity:0}}
 
-/* Sun */
 #book.book-scene.active .sun-glow{position:absolute;top:5%;right:10%;width:120px;height:120px;background:radial-gradient(circle,#FFD700 0%,#FFA500 40%,transparent 70%);border-radius:50%;filter:blur(20px);opacity:.7;animation:sunPulse 4s ease-in-out infinite;z-index:0}
 @keyframes sunPulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:.9;transform:scale(1.1)}}
 
-/* Clouds */
 #book.book-scene.active .cloud{position:absolute;background:rgba(255,255,255,.8);border-radius:50px;z-index:0;animation:cloudMove linear infinite}
 #book.book-scene.active .cloud::before,#book.book-scene.active .cloud::after{content:'';position:absolute;background:rgba(255,255,255,.8);border-radius:50%}
 .cloud1{top:10%;left:-15%;width:120px;height:30px;animation-duration:30s}
@@ -206,7 +190,6 @@ body.royal-bg-active #book.book-scene.royal-mode.active,
 .cloud2::after{width:60px;height:60px;top:-30px;left:35px}
 @keyframes cloudMove{0%{transform:translateX(0)}100%{transform:translateX(120vw)}}
 
-/* Book content */
 #book.book-scene.active .book-layout{position:relative;z-index:5}
 #book.book-scene.active .eyebrow,
 #book.book-scene.active .section-title,
@@ -225,13 +208,16 @@ body.royal-bg-active #book.book-scene.royal-mode.active,
   margin-top: 40px !important;
   position: relative;
   z-index: 10;
+  display: inline-block;
+  visibility: visible;
+}
+#futureBtn.hidden{
+  display: none !important;
 }
 
-/* Photo Reveal */
 .photo-reveal{position:fixed;inset:0;z-index:15;pointer-events:none;width:100%;height:100%}
 .photo-reveal.hidden{display:none}
 
-/* Timeline */
 .timeline{width:min(900px,100%);display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:45px 0 40px;position:relative}
 .timeline-track{position:absolute;top:13px;left:5%;right:5%;height:1px;background:linear-gradient(90deg,transparent,#d9bd80,#d9bd80,transparent)}
 .timeline article{position:relative;text-align:left;padding-top:36px}
@@ -240,12 +226,10 @@ body.royal-bg-active #book.book-scene.royal-mode.active,
 .timeline h3{font:19px 'Cormorant Garamond';margin:14px 0 5px;color:#f4ead8}
 .timeline p{font-size:10px;line-height:1.7;color:#928b9d}
 
-/* Future */
 .future-star{font-size:48px;color:#d9bd80;text-shadow:0 0 40px #d9bd80;margin-bottom:25px;animation:pulse 2s infinite}
 @keyframes pulse{50%{transform:scale(1.1);opacity:.7}}
 .future-copy,.final-copy{font:19px/1.8 'Cormorant Garamond';color:#bdb4c7;margin:30px 0 38px}
 
-/* Letter */
 .letter-card{width:min(650px,100%);text-align:left;padding:clamp(25px,5vw,55px);box-shadow:0 25px 90px #0008;position:relative}
 .letter-top{font-size:8px;letter-spacing:.25em;padding-bottom:15px}
 .letter-top span{float:right}
@@ -254,7 +238,6 @@ body.royal-bg-active #book.book-scene.royal-mode.active,
 .letter-sign{font:14px/1.6 'Cormorant Garamond';margin-top:25px;color:#6e5964}
 .letter-scene .gold-btn{margin-top:30px}
 
-/* Finale */
 .finale-halo{position:absolute;width:420px;height:420px;border-radius:50%;background:#9b78ca18;filter:blur(70px)}
 .final-title,.final-copy,.final-wish,.signature,.finale .eyebrow,.restart{position:relative}
 .final-wish{font:20px 'Cormorant Garamond';color:#d8c9a7;margin-bottom:40px}
@@ -262,7 +245,6 @@ body.royal-bg-active #book.book-scene.royal-mode.active,
 .signature span{margin-left:10px}
 .restart{margin-top:40px;color:#8e879a}
 
-/* Mobile */
 @media(max-width:700px){
   .topbar{height:60px;padding:0 20px}
   .top-note{font-size:7px}
