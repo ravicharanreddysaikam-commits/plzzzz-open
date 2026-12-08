@@ -168,7 +168,6 @@ $$('[data-next]').forEach(btn => {
   btn.addEventListener('click', () => go(btn.dataset.next));
 });
 
-// ===== CRACKERS + PHOTO DOTS =====
 const crackerCanvas = $('#crackerCanvas');
 let crackerCtx = null;
 let crackerParticles = [];
@@ -322,7 +321,7 @@ function revealPhotoInDots(){
         if (a > 100 && (r + g + b) > 100) {
           const px = cx + (x / 80 - 0.5) * maxSize;
           const py = cy + (y / 80 - 0.5) * maxSize;
-          const color = `rgb(${r},${g},${b})`;
+          const color = 'rgb(' + r + ',' + g + ',' + b + ')';
           crackerParticles.push(new CrackerParticle(px, py, color, 'face'));
         }
       }
@@ -357,7 +356,6 @@ function stopCrackers(){
   }, 3000);
 }
 
-// ===== CAKE =====
 const cakePrompt = $('#cakePrompt');
 const flame = $('#flame');
 let candleTimer = null;
@@ -395,7 +393,7 @@ $('#cutBtn').addEventListener('click', () => {
     p.style.top = Math.random()*20+'%';
     p.style.animationDelay = Math.random()*.6+'s';
     p.style.background = ['#d9bd80','#f4d995','#e2a7a6','#b9a2d7','#fff'][Math.floor(Math.random()*5)];
-    p.style.transform = `rotate(${Math.random()*180}deg)`;
+    p.style.transform = 'rotate(' + (Math.random()*180) + 'deg)';
     confetti.append(p);
   }
 
@@ -407,7 +405,6 @@ $('#cutBtn').addEventListener('click', () => {
   }, 9000);
 });
 
-// ===== BOOK =====
 let page = 1;
 const captions = [
   'A little moment, a forever memory.',
@@ -501,7 +498,6 @@ $('#prevPage').addEventListener('click', ()=>{ if(page>1){page--; showPage();} }
 $('#nextPage').addEventListener('click', ()=>{ if(page<20){page++; showPage();} });
 $('#futureBtn').addEventListener('click', ()=>go('future'));
 
-// ===== LETTER HEARTS =====
 const letterHearts = $('#letterHearts');
 let letterHeartInterval = null;
 const letterSceneEl = $('#letter');
@@ -527,7 +523,6 @@ if (letterSceneEl) {
   }).observe(letterSceneEl, {attributes:true, attributeFilter:['class']});
 }
 
-// ===== RESTART =====
 $('#restart').addEventListener('click', () => {
   page = 1;
   if (cakeEl) cakeEl.classList.remove('cake-cut');
@@ -540,7 +535,6 @@ $('#restart').addEventListener('click', () => {
   go('welcome');
 });
 
-// ===== AUDIO =====
 let audio = null, playing = false;
 $('#soundToggle').addEventListener('click', async () => {
   if (!audio) {
