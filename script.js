@@ -189,30 +189,31 @@ function resizeCrackerCanvas(){
   crackerCanvas.height = window.innerHeight;
 }
 
+// 🔥 Real Sky Cracker Particle
 class CrackerParticle {
   constructor(x, y, color, type) {
     this.x = x; this.y = y; this.color = color; this.type = type;
     this.life = 1;
     if (type === 'rocket') {
-      const a = -Math.PI/2 + (Math.random()-.5)*0.5;
-      const sp = 9 + Math.random()*5;
+      const a = -Math.PI/2 + (Math.random()-.5)*0.3;
+      const sp = 12 + Math.random()*6;
       this.vx = Math.cos(a)*sp; this.vy = Math.sin(a)*sp;
-      this.gravity = 0.15; this.decay = 0.008; this.size = 2.5 + Math.random()*2;
+      this.gravity = 0.2; this.decay = 0.006; this.size = 3 + Math.random()*2;
     } else if (type === 'spark') {
       const a = Math.random()*Math.PI*2;
-      const sp = 2 + Math.random()*7;
+      const sp = 3 + Math.random()*9;
       this.vx = Math.cos(a)*sp; this.vy = Math.sin(a)*sp;
-      this.gravity = 0.08; this.decay = 0.012 + Math.random()*0.012; this.size = 1.5 + Math.random()*2.5;
+      this.gravity = 0.12; this.decay = 0.008 + Math.random()*0.008; this.size = 2 + Math.random()*3;
     } else if (type === 'fountain') {
-      const a = -Math.PI/2 + (Math.random()-.5)*0.9;
-      const sp = 6 + Math.random()*5;
+      const a = -Math.PI/2 + (Math.random()-.5)*0.7;
+      const sp = 8 + Math.random()*7;
       this.vx = Math.cos(a)*sp; this.vy = Math.sin(a)*sp;
-      this.gravity = 0.18; this.decay = 0.01; this.size = 2 + Math.random()*2.5;
+      this.gravity = 0.25; this.decay = 0.008; this.size = 2.5 + Math.random()*2.5;
     } else if (type === 'chakra') {
       const a = Math.random()*Math.PI*2;
-      this.vx = Math.cos(a)*3; this.vy = Math.sin(a)*3;
-      this.gravity = 0.03; this.decay = 0.007; this.size = 2 + Math.random()*2;
-      this.angle = a; this.spin = 0.08 + Math.random()*0.08;
+      this.vx = Math.cos(a)*4; this.vy = Math.sin(a)*4;
+      this.gravity = 0.04; this.decay = 0.006; this.size = 2.5 + Math.random()*2;
+      this.angle = a; this.spin = 0.1 + Math.random()*0.1;
     } else if (type === 'face') {
       this.vx = 0; this.vy = 0;
       this.gravity = 0; this.decay = 0; this.size = 1.6;
@@ -230,8 +231,8 @@ class CrackerParticle {
     }
     if (this.type === 'chakra') {
       this.angle += this.spin;
-      this.vx = Math.cos(this.angle)*3;
-      this.vy = Math.sin(this.angle)*3;
+      this.vx = Math.cos(this.angle)*4;
+      this.vy = Math.sin(this.angle)*4;
     }
     this.x += this.vx; this.y += this.vy; this.vy += this.gravity;
     this.life -= this.decay;
@@ -240,7 +241,7 @@ class CrackerParticle {
     if (this.life <= 0) return;
     ctx.globalAlpha = Math.max(0, this.life);
     ctx.fillStyle = this.color;
-    ctx.shadowBlur = 12;
+    ctx.shadowBlur = 15;
     ctx.shadowColor = this.color;
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI*2);
@@ -250,45 +251,54 @@ class CrackerParticle {
   }
 }
 
-const crackerColors = ['#ff6b6b','#4ecdc4','#ffe66d','#ff9f1c','#ff1493','#d9bd80','#f4d995','#e2a7a6','#b9a2d7','#fff','#ff4500','#00ff88','#ff69b4','#00bfff'];
+const crackerColors = ['#ff6b6b','#4ecdc4','#ffe66d','#ff9f1c','#ff1493','#d9bd80','#f4d995','#e2a7a6','#b9a2d7','#fff','#ff4500','#00ff88','#ff69b4','#00bfff','#ff00ff','#00ff00'];
 
-function spawnRocket(x,y){
-  const c = crackerColors[Math.floor(Math.random()*crackerColors.length)];
-  for(let i=0;i<12;i++) crackerParticles.push(new CrackerParticle(x,y,c,'rocket'));
-  setTimeout(()=>burstAt(x+(Math.random()-.5)*180, y-280-Math.random()*150), 700);
+// 🔥 Real Sky Cracker — Rocket goes up and bursts
+function spawnRocket(x, y){
+  const color = crackerColors[Math.floor(Math.random()*crackerColors.length)];
+  // Rocket trail
+  for(let i=0;i<15;i++) crackerParticles.push(new CrackerParticle(x, y, color, 'rocket'));
+  // Burst after 800ms
+  const burstX = x + (Math.random()-.5)*100;
+  const burstY = y - 300 - Math.random()*200;
+  setTimeout(() => {
+    // Real burst — 80-120 sparks
+    const burstColor = crackerColors[Math.floor(Math.random()*crackerColors.length)];
+    for(let i=0;i<100;i++) crackerParticles.push(new CrackerParticle(burstX, burstY, burstColor, 'spark'));
+  }, 800);
 }
-function burstAt(x,y){
-  const c = crackerColors[Math.floor(Math.random()*crackerColors.length)];
-  const n = 70 + Math.floor(Math.random()*40);
-  for(let i=0;i<n;i++) crackerParticles.push(new CrackerParticle(x,y,c,'spark'));
+
+function spawnFountain(x, y){
+  const color = crackerColors[Math.floor(Math.random()*crackerColors.length)];
+  for(let i=0;i<12;i++) crackerParticles.push(new CrackerParticle(x+(Math.random()-.5)*50, y, color, 'fountain'));
 }
-function spawnFountain(x,y){
-  const c = crackerColors[Math.floor(Math.random()*crackerColors.length)];
-  for(let i=0;i<10;i++) crackerParticles.push(new CrackerParticle(x+(Math.random()-.5)*40, y, c, 'fountain'));
-}
-function spawnChakra(x,y){
-  const c = crackerColors[Math.floor(Math.random()*crackerColors.length)];
-  for(let i=0;i<25;i++) crackerParticles.push(new CrackerParticle(x,y,c,'chakra'));
+
+function spawnChakra(x, y){
+  const color = crackerColors[Math.floor(Math.random()*crackerColors.length)];
+  for(let i=0;i<30;i++) crackerParticles.push(new CrackerParticle(x, y, color, 'chakra'));
 }
 
 function animateCrackers(now){
   if (!crackerCtx) return;
-  crackerCtx.fillStyle = 'rgba(0,0,0,0.14)';
+  crackerCtx.fillStyle = 'rgba(0,0,0,0.15)';
   crackerCtx.fillRect(0,0,crackerCanvas.width, crackerCanvas.height);
 
   const elapsed = now - crackerStartTime;
   const w = crackerCanvas.width, h = crackerCanvas.height;
 
+  // 🔥 REAL SKY CRACKERS (0-6s)
   if (crackerActive && elapsed < 6000) {
-    if (Math.random() < 0.12) {
+    if (Math.random() < 0.08) {
       const rand = Math.random();
-      if (rand < 0.5) spawnRocket(w*(0.1+Math.random()*0.8), h);
-      else if (rand < 0.75) spawnFountain(w*(0.1+Math.random()*0.8), h);
-      else spawnChakra(w*(0.2+Math.random()*0.6), h*(0.15+Math.random()*0.4));
+      if (rand < 0.6) spawnRocket(w*(0.1+Math.random()*0.8), h); // Rocket from bottom
+      else if (rand < 0.8) spawnFountain(w*(0.1+Math.random()*0.8), h);
+      else spawnChakra(w*(0.3+Math.random()*0.4), h*(0.2+Math.random()*0.3));
     }
   }
 
+  // 🔥 6s tarvata PHOTO DOTS
   if (crackerActive && elapsed >= 6000 && !faceRevealDone) {
+    console.log('⏰ 6s elapsed — triggering photo dots!');
     faceRevealDone = true;
     revealPhotoInDots();
   }
@@ -299,7 +309,7 @@ function animateCrackers(now){
   crackerAnimId = requestAnimationFrame(animateCrackers);
 }
 
-// 🔥 PHOTO DOTS ART — 1.jpg use
+// 🔥 PHOTO DOTS — 1.jpg use
 function revealPhotoInDots(){
   console.log('📸 revealPhotoInDots() called');
   
@@ -307,7 +317,7 @@ function revealPhotoInDots(){
   img.src = 'assets/photos/1.jpg';
   
   img.onload = () => {
-    console.log('✅ 1.jpg loaded!');
+    console.log('✅ 1.jpg loaded! Creating dots...');
     const w = crackerCanvas.width, h = crackerCanvas.height;
     const off = document.createElement('canvas');
     off.width = 80; off.height = 80;
@@ -316,7 +326,7 @@ function revealPhotoInDots(){
     const data = octx.getImageData(0, 0, 80, 80).data;
     
     const cx = w/2, cy = h/2;
-    const maxSize = Math.min(w, h) * 0.7;
+    const maxSize = Math.min(w, h) * 0.75;
     
     let dotCount = 0;
     for (let y = 0; y < 80; y += 2) {
@@ -336,7 +346,7 @@ function revealPhotoInDots(){
   };
   
   img.onerror = () => {
-    console.error('❌ 1.jpg failed! Check assets/photos/1.jpg');
+    console.error('❌ 1.jpg FAILED! Check assets/photos/1.jpg');
     const w = crackerCanvas.width, h = crackerCanvas.height;
     const cx = w/2, cy = h/2;
     const radius = Math.min(w,h)*0.28;
@@ -354,6 +364,7 @@ function startCrackers(){
   crackerActive = true;
   faceRevealDone = false;
   crackerStartTime = performance.now();
+  console.log('🎆 Crackers started at:', crackerStartTime);
   if (!crackerAnimId) animateCrackers(performance.now());
 }
 function stopCrackers(){
