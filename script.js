@@ -47,34 +47,35 @@ if (zoomBtn) {
     const tnLabel    = document.getElementById('tnLabel');
     const pin        = document.getElementById('pin');
 
+    // SAFETY CHECK — null unte error ivvakunda return avvali
     if (!earthLayer) { console.error('❌ earthLayer not found'); return; }
+    if (!indiaSvg)   { console.error('❌ indiaSvg not found');   return; }
+    if (!indiaPath)  { console.error('❌ indiaPath not found');  return; }
+    if (!tnDot)      { console.error('❌ tnDot not found');      return; }
+    if (!tnLabel)    { console.error('❌ tnLabel not found');    return; }
+    if (!pin)        { console.error('❌ pin not found');        return; }
 
-    // STEP 1: Globe zoom out (scale up + fade)
     console.log('➡️ STEP 1: Globe zoom');
     earthLayer.style.transform = 'scale(3)';
     earthLayer.style.opacity = '0';
 
-    // STEP 2: Show India map + draw border
     setTimeout(function () {
       console.log('➡️ STEP 2: India map draw');
       indiaSvg.style.opacity = '1';
       indiaPath.style.strokeDashoffset = '0';
     }, 900);
 
-    // STEP 3: TN dot + label
     setTimeout(function () {
       console.log('➡️ STEP 3: TN dot + label');
       tnDot.setAttribute('opacity', '1');
       tnLabel.setAttribute('opacity', '1');
     }, 2200);
 
-    // STEP 4: Pin drop
     setTimeout(function () {
       console.log('➡️ STEP 4: Pin drop');
       pin.style.opacity = '1';
     }, 2800);
 
-    // STEP 5: Go to Birth scene
     setTimeout(function () {
       console.log('➡️ STEP 5: Transition to Birth');
       document.querySelectorAll('.scene').forEach(function (s) {
