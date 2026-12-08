@@ -70,6 +70,8 @@ function setupBeachBackground(){
   console.log('🏖️ Setting up beach background...');
   bookScene.style.background = 'linear-gradient(180deg, #87CEEB 0%, #B0E0E6 25%, #F0E68C 50%, #FFE4B5 60%, #4682B4 70%, #2E5C8A 100%)';
   bookScene.style.backgroundColor = '#87CEEB';
+  
+  // Wave drops (bottom up)
   const drops = document.getElementById('waterDrops');
   if (drops && drops.children.length === 0) {
     for (let i = 0; i < 30; i++) {
@@ -82,13 +84,25 @@ function setupBeachBackground(){
       drops.appendChild(drop);
     }
   }
+  
+  // 6 screen drops (top down)
+  const screenDrops = document.getElementById('screenDrops');
+  if (screenDrops && screenDrops.children.length === 0) {
+    for (let i = 0; i < 6; i++) {
+      const drop = document.createElement('i');
+      drop.style.left = (10 + i * 15 + Math.random() * 8) + '%';
+      drop.style.animationDuration = (4 + Math.random() * 3) + 's';
+      drop.style.animationDelay = (i * 0.8) + 's';
+      screenDrops.appendChild(drop);
+    }
+  }
   console.log('✅ Beach ready!');
 }
 
 // ===== BEGIN =====
 $('#beginBtn').addEventListener('click', () => go('journey'));
 
-// ===== ZOOM SEQUENCE =====
+// ===== ZOOM SEQUENCE (MAP — SAME) =====
 const zoomBtn = document.getElementById('zoomBtn');
 if (zoomBtn) {
   zoomBtn.addEventListener('click', function () {
@@ -163,7 +177,7 @@ $$('[data-next]').forEach(btn => {
   btn.addEventListener('click', () => go(btn.dataset.next));
 });
 
-// ===== CRACKERS =====
+// ===== CRACKERS + PHOTO FACE REVEAL =====
 const crackerCanvas = $('#crackerCanvas');
 let crackerCtx = null;
 let crackerParticles = [];
@@ -171,6 +185,7 @@ let crackerAnimId = null;
 let crackerActive = false;
 let crackerStartTime = 0;
 let faceRevealDone = false;
+let faceImageData = null;
 
 function initCrackerCanvas(){
   if (!crackerCanvas) return;
@@ -286,7 +301,7 @@ function animateCrackers(now){
 
   if (crackerActive && elapsed >= 6000 && !faceRevealDone) {
     faceRevealDone = true;
-    revealFaceInDots();
+    revealPhotoInDots();
   }
 
   crackerParticles = crackerParticles.filter(p => p.life > 0 || (p.type === 'face' && now < p.appearAt));
@@ -295,18 +310,47 @@ function animateCrackers(now){
   crackerAnimId = requestAnimationFrame(animateCrackers);
 }
 
-function revealFaceInDots(){
-  const w = crackerCanvas.width, h = crackerCanvas.height;
-  const cx = w/2, cy = h/2;
-  const radius = Math.min(w,h)*0.28;
-  for (let i = 0; i < 350; i++) {
-    const angle = Math.random()*Math.PI*2;
-    const r = Math.sqrt(Math.random()) * radius;
-    const x = cx + Math.cos(angle)*r;
-    const y = cy + Math.sin(angle)*r;
-    const c = ['#ff6b9d','#ffb6c1','#d9bd80','#fff','#ff1493','#ffe66d'][Math.floor(Math.random()*6)];
-    crackerParticles.push(new CrackerParticle(x, y, c, 'face'));
-  }
+// 🔥 PHOTO DOTS ART — Load image and sample pixels
+function revealPhotoInDots(){
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.src = 'assets/photos/face.jpg';
+  img.onload = () => {
+    const w = crackerCanvas.width, h = crackerCanvas.height;
+    const off = document.createElement('canvas');
+    off.width = 80; off.height = 80;
+    const octx = off.getContext('2d');
+    octx.drawImage(img, 0, 0, 80, 80);
+    const data = octx.getImageData(0, 0, 80, 80).data;
+    
+    const cx = w/2, cy = h/2;
+    const maxSize = Math.min(w, h) * 0.7;
+    
+    for (let y = 0; y < 80; y += 2) {
+      for (let x = 0; x < 80; x += 2) {
+        const i = (y * 80 + x) * 4;
+        const r = data[i], g = data[i+1], b = data[i+2], a = data[i+3];
+        if (a > 100 && (r + g + b) > 100) {
+          const px = cx + (x / 80 - 0.5) * maxSize;
+          const py = cy + (y / 80 - 0.5) * maxSize;
+          const color = `rgb(${r},${g},${b})`;
+          crackerParticles.push(new CrackerParticle(px, py, color, 'face'));
+        }
+      }
+    }
+    console.log('📸 Photo dots revealed!');
+  };
+  img.onerror = () => {
+    // Fallback — circle
+    const w = crackerCanvas.width, h = crackerCanvas.height;
+    const cx = w/2, cy = h/2;
+    const radius = Math.min(w,h)*0.28;
+    for (let i = 0; i < 350; i++) {
+      const angle = Math.random()*Math.PI*2;
+      const r = Math.sqrt(Math.random()) * radius;
+      crackerParticles.push(new CrackerParticle(cx + Math.cos(angle)*r, cy + Math.sin(angle)*r, '#ffb6c1', 'face'));
+    }
+  };
 }
 
 function startCrackers(){
@@ -362,156 +406,4 @@ $('#cutBtn').addEventListener('click', () => {
     p.style.left = Math.random()*100+'%';
     p.style.top = Math.random()*20+'%';
     p.style.animationDelay = Math.random()*.6+'s';
-    p.style.background = ['#d9bd80','#f4d995','#e2a7a6','#b9a2d7','#fff'][Math.floor(Math.random()*5)];
-    p.style.transform = `rotate(${Math.random()*180}deg)`;
-    confetti.append(p);
-  }
-
-  startCrackers();
-
-  setTimeout(() => {
-    stopCrackers();
-    go('timeline');
-  }, 9000);
-});
-
-// ===== BOOK =====
-let page = 1;
-const captions = [
-  'A little moment, a forever memory.',
-  'A smile worth saving.',
-  'One more page of your story.',
-  'A day to remember.',
-  'A beautiful piece of you.'
-];
-
-function showPage(){
-  const img = $('#bookImage');
-  const placeholder = $('#bookImagePlaceholder');
-  if (!img) return;
-  $('#bookPageNum').textContent = String(page).padStart(2,'0')+' / 20';
-  $('#pageProgress').style.width = (page/20*100)+'%';
-  $('#bookCaption').textContent = captions[(page-1) % captions.length];
-  img.classList.remove('loaded');
-  img.src = `assets/photos/${page}.jpg`;
-  img.onload = () => { img.classList.add('loaded'); placeholder.style.display = 'none'; };
-  img.onerror = () => { img.classList.remove('loaded'); placeholder.style.display = 'flex'; };
-  $('#prevPage').disabled = page === 1;
-  $('#nextPage').disabled = page === 20;
-  $('#prevPage').style.opacity = page === 1 ? .35 : 1;
-  $('#nextPage').style.opacity = page === 20 ? .35 : 1;
-  $('#futureBtn').classList.toggle('hidden', page !== 20);
-}
-
-const bookHearts = $('#bookHearts');
-const bookImageWrap = $('#bookImageWrap');
-if (bookImageWrap) {
-  bookImageWrap.addEventListener('click', (e) => {
-    if (!bookHearts) return;
-    const rect = bookHearts.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    for (let i = 0; i < 12; i++) {
-      const heart = document.createElement('i');
-      heart.textContent = '❤';
-      heart.style.left = x+'px';
-      heart.style.top = y+'px';
-      heart.style.fontSize = (14+Math.random()*16)+'px';
-      heart.style.color = ['#ff6b9d','#ff1493','#ffb6c1','#ff69b4','#d9bd80'][Math.floor(Math.random()*5)];
-      heart.style.setProperty('--hx',(Math.random()-.5)*100+'px');
-      bookHearts.appendChild(heart);
-      setTimeout(()=>heart.remove(), 2500);
-    }
-  });
-}
-
-let autoHeartInterval = null;
-const bookSceneEl = $('#book');
-if (bookSceneEl) {
-  new MutationObserver(() => {
-    if (bookSceneEl.classList.contains('active')) {
-      showPage();
-      if (!autoHeartInterval) {
-        autoHeartInterval = setInterval(() => {
-          if (!bookHearts) return;
-          const heart = document.createElement('i');
-          heart.textContent = '❤';
-          heart.style.left = Math.random()*100+'%';
-          heart.style.bottom = '0';
-          heart.style.top = 'auto';
-          heart.style.fontSize = (12+Math.random()*12)+'px';
-          heart.style.color = ['#ff6b9d','#ff1493','#ffb6c1','#ff69b4','#d9bd80'][Math.floor(Math.random()*5)];
-          heart.style.setProperty('--hx',(Math.random()-.5)*40+'px');
-          heart.style.animation = 'bookHeartFloat 3s ease-out forwards';
-          bookHearts.appendChild(heart);
-          setTimeout(()=>heart.remove(), 3000);
-        }, 800);
-      }
-    } else {
-      if (autoHeartInterval) { clearInterval(autoHeartInterval); autoHeartInterval = null; }
-    }
-  }).observe(bookSceneEl, {attributes:true, attributeFilter:['class']});
-}
-
-$('#prevPage').addEventListener('click', ()=>{ if(page>1){page--; showPage();} });
-$('#nextPage').addEventListener('click', ()=>{ if(page<20){page++; showPage();} });
-$('#futureBtn').addEventListener('click', ()=>go('future'));
-
-// ===== LETTER HEARTS =====
-const letterHearts = $('#letterHearts');
-let letterHeartInterval = null;
-const letterSceneEl = $('#letter');
-if (letterSceneEl) {
-  new MutationObserver(() => {
-    if (letterSceneEl.classList.contains('active')) {
-      if (!letterHeartInterval) {
-        letterHeartInterval = setInterval(() => {
-          if (!letterHearts) return;
-          const heart = document.createElement('i');
-          heart.textContent = '❤';
-          heart.style.left = Math.random()*100+'%';
-          heart.style.bottom = '0';
-          heart.style.color = ['#ff6b9d','#ff1493','#ffb6c1','#ff69b4','#d9bd80'][Math.floor(Math.random()*5)];
-          heart.style.animationDuration = (3+Math.random()*3)+'s';
-          letterHearts.appendChild(heart);
-          setTimeout(()=>heart.remove(), 4000);
-        }, 600);
-      }
-    } else {
-      if (letterHeartInterval) { clearInterval(letterHeartInterval); letterHeartInterval = null; }
-    }
-  }).observe(letterSceneEl, {attributes:true, attributeFilter:['class']});
-}
-
-// ===== RESTART =====
-$('#restart').addEventListener('click', () => {
-  page = 1;
-  if (cakeEl) cakeEl.classList.remove('cake-cut');
-  if ($('#confetti')) $('#confetti').innerHTML = '';
-  $('#futureBtn').classList.add('hidden');
-  stopCrackers();
-  stopPetals();
-  document.body.classList.remove('royal-bg-active');
-  go('welcome');
-});
-
-// ===== AUDIO =====
-let audio = null, playing = false;
-$('#soundToggle').addEventListener('click', async () => {
-  if (!audio) {
-    audio = new Audio('assets/audio/ambient.mp3');
-    audio.loop = true;
-    audio.volume = .32;
-  }
-  try {
-    if (!playing) {
-      await audio.play(); playing = true;
-      $('#soundToggle span').textContent = 'Sound on';
-    } else {
-      audio.pause(); playing = false;
-      $('#soundToggle span').textContent = 'Sound off';
-    }
-  } catch(e) {
-    $('#soundToggle span').textContent = 'Add ambient.mp3';
-  }
-});
+    p.style.background = ['#d9bd80','#f4d995','#e
