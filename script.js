@@ -302,7 +302,7 @@ function animateCrackers(now){
 function revealPhotoInDots(){
   const img = new Image();
   img.crossOrigin = 'anonymous';
-  img.src = 'assets/photos/face.jpg';
+  img.src = 'assets/photos/1.jpg';  // 👈 1.jpg use chey
   img.onload = () => {
     const w = crackerCanvas.width, h = crackerCanvas.height;
     const off = document.createElement('canvas');
