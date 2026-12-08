@@ -43,26 +43,66 @@ body{position:relative}
 .bottom-hint span{color:#d9bd80;margin-left:8px}
 
 /* Journey / Globe */
-.journey-copy{z-index:2;max-width:530px}
-.cosmos-stage{position:relative;width:min(76vw,440px);height:min(76vw,440px);margin:25px auto 0;display:grid;place-items:center}
-.earth{width:66%;aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 32% 27%,#8bc3cf 0,#27617b 28%,#10203c 68%,#050711 100%);box-shadow:0 0 50px #3c9acb66,0 0 130px #6541a866,inset -35px -22px 45px #030611;transition:1.5s cubic-bezier(.4,0,.2,1)}
-.earth.zoomed{transform:scale(2.8);opacity:0}
+/* ===== Globe ===== */
+.globe-wrap{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  z-index:2;
+  transition:1.4s cubic-bezier(.6,0,.4,1);
+}
+.globe-wrap.zoom{
+  transform:scale(2.6);
+  opacity:0;
+}
+.earth{
+  width:66%;
+  aspect-ratio:1;
+  border-radius:50%;
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(circle at 32% 27%,#8bc3cf 0,#27617b 28%,#10203c 68%,#050711 100%);
+  box-shadow:0 0 50px #3c9acb66,0 0 130px #6541a866,inset -35px -22px 45px #030611;
+}
 .earth-land{position:absolute;inset:0;background:radial-gradient(ellipse at 32% 35%,#7d9d69 0 8%,transparent 9%),radial-gradient(ellipse at 60% 58%,#79936a 0 14%,transparent 15%),radial-gradient(ellipse at 43% 73%,#a3a078 0 5%,transparent 6%);filter:blur(5px);opacity:.9}
 .earth-shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff22 48%,transparent 63%);animation:shine 5s infinite}
 @keyframes shine{50%{transform:translateX(25%)}}
-.earth-glow{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:#5a8cdd25;filter:blur(35px)}
+.earth-glow{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:#5a8cdd25;filter:blur(35px);z-index:1}
 
-.india-map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:1s;opacity:0}
-.india-map.show{opacity:1}
-.india-map path{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 2s ease-in-out}
-.india-map.show path{stroke-dashoffset:0}
+/* ===== India SVG ===== */
+.india-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  padding:8%;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .8s ease;
+  z-index:3;
+}
+.india-svg.show{opacity:1}
+.india-svg path{
+  stroke-dasharray:1500;
+  stroke-dashoffset:1500;
+  filter:drop-shadow(0 0 8px #d9bd80aa);
+}
+.india-svg.show path{
+  animation:drawIndia 2.2s ease-in-out forwards;
+}
+@keyframes drawIndia{
+  to{stroke-dashoffset:0}
+}
+#tnDot{filter:drop-shadow(0 0 6px #ffd47a)}
+#tnLabel{font-family:Manrope,sans-serif}
 
-.orbit-ring{position:absolute;inset:4%;border:1px solid #d6c08b44;border-radius:50%;transform:rotateX(68deg) rotate(-25deg)}
-.pin{position:absolute;top:43%;left:58%;font-size:8px;letter-spacing:.2em;color:#f4dfac;opacity:0;transition:1s}
+/* Pin */
+.pin{position:absolute;top:40%;left:58%;font-size:8px;letter-spacing:.2em;color:#f4dfac;opacity:0;transition:1s;z-index:4}
 .pin.show{opacity:1}
-.pin i{display:block;width:9px;height:9px;border-radius:50%;background:#f8d78e;box-shadow:0 0 0 8px #f8d78e22,0 0 25px #f8d78e}
-.zoom-label{position:absolute;bottom:5%;font-size:9px;letter-spacing:.24em;color:#cdbb92}
-
+.pin i{display:block;width:9px;height:9px;border-radius:50%;background:#f8d78e;box-shadow:0 0 0 8px #f8d78e22,0 0 25px #f8d78e;animation:pinPulse 1.5s infinite}
+@keyframes pinPulse{50%{box-shadow:0 0 0 14px #f8d78e00,0 0 30px #f8d78e}}
+.zoom-label{position:absolute;bottom:5%;font-size:9px;letter-spacing:.24em;color:#cdbb92;z-index:4}
 /* Birth */
 .birth{background:radial-gradient(ellipse at 50% 45%,#211b3b 0,#090713 62%)}
 .date-large{font:400 clamp(48px,9vw,100px) 'Cormorant Garamond';letter-spacing:.06em}
