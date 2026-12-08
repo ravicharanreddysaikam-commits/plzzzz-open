@@ -13,6 +13,7 @@ function go(id){
     document.body.classList.remove('royal-bg-active');
     stopPetals();
   }
+  if (id === 'book') setupBeachBackground();
 }
 
 // ===== Starfield =====
@@ -37,18 +38,15 @@ function startPetals(){
   if (!petalsBg) return;
   petalsBg.classList.add('active');
   if (petalInterval) return;
-  // Spawn petals
   for (let i = 0; i < 20; i++) createRose(true);
   petalInterval = setInterval(() => createRose(false), 800);
 }
-
 function stopPetals(){
   if (!petalsBg) return;
   petalsBg.classList.remove('active');
   if (petalInterval) { clearInterval(petalInterval); petalInterval = null; }
   petalsBg.innerHTML = '';
 }
-
 function createRose(initial){
   if (!petalsBg) return;
   const rose = document.createElement('div');
@@ -61,6 +59,47 @@ function createRose(initial){
   rose.style.animationDelay = initial ? (Math.random() * 6) + 's' : '0s';
   petalsBg.appendChild(rose);
   setTimeout(() => rose.remove(), 16000);
+}
+
+// ===== BEACH BACKGROUND FOR BOOK SCENE =====
+function setupBeachBackground(){
+  const bookScene = document.getElementById('book');
+  if (!bookScene) return;
+  
+  // Sun glow
+  if (!bookScene.querySelector('.sun-glow')) {
+    const sun = document.createElement('div');
+    sun.className = 'sun-glow';
+    bookScene.appendChild(sun);
+  }
+  
+  // Clouds
+  if (!bookScene.querySelector('.cloud1')) {
+    const c1 = document.createElement('div');
+    c1.className = 'cloud cloud1';
+    bookScene.appendChild(c1);
+    
+    const c2 = document.createElement('div');
+    c2.className = 'cloud cloud2';
+    bookScene.appendChild(c2);
+  }
+  
+  // Water drops
+  if (!bookScene.querySelector('.water-drops')) {
+    const drops = document.createElement('div');
+    drops.className = 'water-drops';
+    bookScene.appendChild(drops);
+    
+    for (let i = 0; i < 25; i++) {
+      const drop = document.createElement('i');
+      drop.style.left = Math.random() * 100 + '%';
+      drop.style.animationDuration = (3 + Math.random() * 4) + 's';
+      drop.style.animationDelay = Math.random() * 5 + 's';
+      drop.style.width = (2 + Math.random() * 4) + 'px';
+      drop.style.height = (6 + Math.random() * 10) + 'px';
+      drops.appendChild(drop);
+    }
+  }
 }
 
 // ===== BEGIN =====
