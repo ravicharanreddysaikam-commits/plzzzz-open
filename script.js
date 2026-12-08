@@ -173,7 +173,6 @@ let crackerAnimId = null;
 let crackerActive = false;
 let crackerStartTime = 0;
 let faceRevealDone = false;
-let faceRevealTime = 0;
 
 function initCrackerCanvas(){
   if (!crackerCanvas) return;
@@ -222,7 +221,6 @@ class CrackerParticle {
   }
   update(now) {
     if (this.type === 'face') {
-      // 🔥 10s undi, tarvata fade
       if (this.fadeStart === 0) this.fadeStart = now;
       const age = now - this.fadeStart;
       if (age > 10000) {
@@ -275,8 +273,9 @@ function spawnChakra(x, y){
 
 function animateCrackers(now){
   if (!crackerCtx) return;
-  crackerCtx.fillStyle = 'rgba(0,0,0,0.15)';
-  crackerCtx.fillRect(0,0,crackerCanvas.width, crackerCanvas.height);
+  
+  // 🔥 CLEAR RECT (no black trail)
+  crackerCtx.clearRect(0, 0, crackerCanvas.width, crackerCanvas.height);
 
   const elapsed = now - crackerStartTime;
   const w = crackerCanvas.width, h = crackerCanvas.height;
@@ -291,8 +290,8 @@ function animateCrackers(now){
   }
 
   if (crackerActive && elapsed >= 6000 && !faceRevealDone) {
+    console.log('⏰ 6s elapsed — triggering photo dots!');
     faceRevealDone = true;
-    faceRevealTime = now;
     revealPhotoInDots();
   }
 
@@ -303,11 +302,21 @@ function animateCrackers(now){
 }
 
 function revealPhotoInDots(){
+  console.log('📸 revealPhotoInDots() called');
+  
   const img = new Image();
   img.src = 'assets/photos/1.jpg';
   
   img.onload = () => {
+    console.log('✅ 1.jpg loaded! Size:', img.width, 'x', img.height);
     const w = crackerCanvas.width, h = crackerCanvas.height;
+    console.log('Canvas size:', w, 'x', h);
+    
+    if (w === 0 || h === 0) {
+      console.error('❌ Canvas size 0! Resizing...');
+      resizeCrackerCanvas();
+    }
+    
     const off = document.createElement('canvas');
     off.width = 60; off.height = 60;
     const octx = off.getContext('2d');
@@ -334,11 +343,18 @@ function revealPhotoInDots(){
         }
       }
     }
-    console.log('📸 Dots created:', dotCount, '— will show for 10s');
+    console.log('📸 Dots created:', dotCount);
+    
+    if (dotCount > 0) {
+      const firstFace = crackerParticles.find(p => p.type === 'face');
+      if (firstFace) {
+        console.log('First face dot:', firstFace.x, firstFace.y, firstFace.color, 'life:', firstFace.life);
+      }
+    }
   };
   
   img.onerror = () => {
-    console.error('❌ 1.jpg FAILED!');
+    console.error('❌ 1.jpg FAILED! Check assets/photos/1.jpg');
   };
 }
 
@@ -346,8 +362,8 @@ function startCrackers(){
   initCrackerCanvas();
   crackerActive = true;
   faceRevealDone = false;
-  faceRevealTime = 0;
   crackerStartTime = performance.now();
+  console.log('🎆 Crackers started at:', crackerStartTime);
   if (!crackerAnimId) animateCrackers(performance.now());
 }
 function stopCrackers(){
