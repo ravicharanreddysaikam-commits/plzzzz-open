@@ -166,6 +166,7 @@ $$('[data-next]').forEach(btn => {
   btn.addEventListener('click', () => go(btn.dataset.next));
 });
 
+// ===== CRACKERS + PHOTO DOTS =====
 const crackerCanvas = $('#crackerCanvas');
 let crackerCtx = null;
 let crackerParticles = [];
@@ -213,7 +214,8 @@ class CrackerParticle {
       this.angle = a; this.spin = 0.1 + Math.random()*0.1;
     } else if (type === 'face') {
       this.vx = 0; this.vy = 0;
-      this.gravity = 0; this.decay = 0; this.size = 2.5;
+      this.gravity = 0; this.decay = 0;
+      this.size = 3.5;
       this.life = 1;
       this.appearAt = 0;
       this.fadeStart = 0;
@@ -239,13 +241,25 @@ class CrackerParticle {
   draw(ctx) {
     if (this.life <= 0) return;
     ctx.globalAlpha = Math.max(0, this.life);
-    ctx.fillStyle = this.color;
-    ctx.shadowBlur = 15;
-    ctx.shadowColor = this.color;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI*2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
+    if (this.type === 'face') {
+      // NEAT FACE DOT — glow
+      ctx.fillStyle = this.color;
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = this.color;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    } else {
+      // CRACKERS
+      ctx.fillStyle = this.color;
+      ctx.shadowBlur = 15;
+      ctx.shadowColor = this.color;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
     ctx.globalAlpha = 1;
   }
 }
@@ -273,8 +287,6 @@ function spawnChakra(x, y){
 
 function animateCrackers(now){
   if (!crackerCtx) return;
-  
-  // 🔥 CLEAR RECT (no black trail)
   crackerCtx.clearRect(0, 0, crackerCanvas.width, crackerCanvas.height);
 
   const elapsed = now - crackerStartTime;
@@ -290,7 +302,6 @@ function animateCrackers(now){
   }
 
   if (crackerActive && elapsed >= 6000 && !faceRevealDone) {
-    console.log('⏰ 6s elapsed — triggering photo dots!');
     faceRevealDone = true;
     revealPhotoInDots();
   }
@@ -301,6 +312,7 @@ function animateCrackers(now){
   crackerAnimId = requestAnimationFrame(animateCrackers);
 }
 
+// 🔥 NEAT PHOTO DOTS — 1.jpg
 function revealPhotoInDots(){
   console.log('📸 revealPhotoInDots() called');
   
@@ -310,47 +322,57 @@ function revealPhotoInDots(){
   img.onload = () => {
     console.log('✅ 1.jpg loaded! Size:', img.width, 'x', img.height);
     const w = crackerCanvas.width, h = crackerCanvas.height;
-    console.log('Canvas size:', w, 'x', h);
-    
-    if (w === 0 || h === 0) {
-      console.error('❌ Canvas size 0! Resizing...');
-      resizeCrackerCanvas();
-    }
-    
-    const off = document.createElement('canvas');
-    off.width = 60; off.height = 60;
-    const octx = off.getContext('2d');
-    octx.drawImage(img, 0, 0, 60, 60);
-    const data = octx.getImageData(0, 0, 60, 60).data;
-    
     const cx = w/2, cy = h/2;
-    const maxSize = Math.min(w, h) * 0.75;
     
+    // 100x100 grid for denser dots
+    const off = document.createElement('canvas');
+    off.width = 100;
+    off.height = 100;
+    const octx = off.getContext('2d');
+    
+    // Cover full area (no stretching)
+    const aspect = img.width / img.height;
+    let dw = 100, dh = 100;
+    if (aspect > 1) { dw = 100; dh = 100 / aspect; }
+    else { dh = 100; dw = 100 * aspect; }
+    const dx = (100 - dw) / 2;
+    const dy = (100 - dh) / 2;
+    octx.drawImage(img, dx, dy, dw, dh);
+    
+    const data = octx.getImageData(0, 0, 100, 100).data;
+    const maxSize = Math.min(w, h) * 0.85;
     let dotCount = 0;
-    for (let y = 0; y < 60; y += 2) {
-      for (let x = 0; x < 60; x += 2) {
-        const i = (y * 60 + x) * 4;
-        const r = data[i], g = data[i+1], b = data[i+2], a = data[i+3];
-        if (a > 50 && (r + g + b) > 50) {
-          const px = cx + (x / 60 - 0.5) * maxSize;
-          const py = cy + (y / 60 - 0.5) * maxSize;
-          const color = 'rgb(' + r + ',' + g + ',' + b + ')';
+    
+    // STEP 1 for denser dots
+    for (let y = 0; y < 100; y += 1) {
+      for (let x = 0; x < 100; x += 1) {
+        const i = (y * 100 + x) * 4;
+        const r = data[i];
+        const g = data[i+1];
+        const b = data[i+2];
+        const a = data[i+3];
+        
+        // Skip dark pixels (black backgrounds)
+        const brightness = (r + g + b) / 3;
+        if (a > 100 && brightness > 40) {
+          const px = cx + (x / 100 - 0.5) * maxSize;
+          const py = cy + (y / 100 - 0.5) * maxSize;
+          
+          // Boost brightness
+          const br = Math.min(255, Math.floor(r * 1.2));
+          const bg = Math.min(255, Math.floor(g * 1.2));
+          const bb = Math.min(255, Math.floor(b * 1.2));
+          const color = 'rgb(' + br + ',' + bg + ',' + bb + ')';
+          
           const p = new CrackerParticle(px, py, color, 'face');
           p.life = 1;
-          p.size = 2.5;
+          p.size = 3.5;
           crackerParticles.push(p);
           dotCount++;
         }
       }
     }
-    console.log('📸 Dots created:', dotCount);
-    
-    if (dotCount > 0) {
-      const firstFace = crackerParticles.find(p => p.type === 'face');
-      if (firstFace) {
-        console.log('First face dot:', firstFace.x, firstFace.y, firstFace.color, 'life:', firstFace.life);
-      }
-    }
+    console.log('📸 Neat dots created:', dotCount);
   };
   
   img.onerror = () => {
@@ -363,7 +385,6 @@ function startCrackers(){
   crackerActive = true;
   faceRevealDone = false;
   crackerStartTime = performance.now();
-  console.log('🎆 Crackers started at:', crackerStartTime);
   if (!crackerAnimId) animateCrackers(performance.now());
 }
 function stopCrackers(){
@@ -418,7 +439,7 @@ $('#cutBtn').addEventListener('click', () => {
 
   startCrackers();
 
-  // 🔥 17s tarvata timeline (6s crackers + 10s face + 1s transition)
+  // 17s tarvata timeline (6s crackers + 10s face + 1s transition)
   setTimeout(() => {
     stopCrackers();
     go('timeline');
