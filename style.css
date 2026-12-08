@@ -42,104 +42,20 @@ body{position:relative}
 .bottom-hint{position:absolute;bottom:32px;font-size:8px;letter-spacing:.25em;color:#797286}
 .bottom-hint span{color:#d9bd80;margin-left:8px}
 
-/* ===== Journey / Globe (FINAL) ===== */
-.journey-copy{
-  position:relative;
-  z-index:5;
-  max-width:530px;
-  transition:opacity .8s ease;
-}
-.cosmos-stage{
-  position:relative;
-  width:min(76vw,440px);
-  height:min(76vw,440px);
-  margin:25px auto 0;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  transition:opacity .8s ease;
-  z-index:1;
-}
-#earthLayer{
-  position:absolute;
-  inset:0;
-  display:grid;
-  place-items:center;
-  z-index:2;
-  transition:transform 1.6s cubic-bezier(.6,0,.4,1), opacity 1.6s ease;
-}
-.earth{
-  width:66%;
-  aspect-ratio:1;
-  border-radius:50%;
-  position:relative;
-  overflow:hidden;
-  background:radial-gradient(circle at 32% 27%,#8bc3cf 0,#27617b 28%,#10203c 68%,#050711 100%);
-  box-shadow:0 0 50px #3c9acb66,0 0 130px #6541a866,inset -35px -22px 45px #030611;
-}
-.earth-land{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse at 32% 35%,#7d9d69 0 8%,transparent 9%),
-             radial-gradient(ellipse at 60% 58%,#79936a 0 14%,transparent 15%),
-             radial-gradient(ellipse at 43% 73%,#a3a078 0 5%,transparent 6%);
-  filter:blur(5px);
-  opacity:.9;
-}
-.earth-shine{
-  position:absolute;inset:0;
-  background:linear-gradient(110deg,transparent 35%,#ffffff22 48%,transparent 63%);
-  animation:shine 5s infinite;
-}
+/* ===== Journey / Globe (SAME) ===== */
+.journey-copy{position:relative;z-index:5;max-width:530px;transition:opacity .8s ease}
+.cosmos-stage{position:relative;width:min(76vw,440px);height:min(76vw,440px);margin:25px auto 0;display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease;z-index:1}
+#earthLayer{position:absolute;inset:0;display:grid;place-items:center;z-index:2;transition:transform 1.6s cubic-bezier(.6,0,.4,1), opacity 1.6s ease}
+.earth{width:66%;aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 32% 27%,#8bc3cf 0,#27617b 28%,#10203c 68%,#050711 100%);box-shadow:0 0 50px #3c9acb66,0 0 130px #6541a866,inset -35px -22px 45px #030611}
+.earth-land{position:absolute;inset:0;background:radial-gradient(ellipse at 32% 35%,#7d9d69 0 8%,transparent 9%),radial-gradient(ellipse at 60% 58%,#79936a 0 14%,transparent 15%),radial-gradient(ellipse at 43% 73%,#a3a078 0 5%,transparent 6%);filter:blur(5px);opacity:.9}
+.earth-shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff22 48%,transparent 63%);animation:shine 5s infinite}
 @keyframes shine{50%{transform:translateX(25%)}}
-.earth-glow{
-  position:absolute;
-  width:80%;
-  aspect-ratio:1;
-  border-radius:50%;
-  background:#5a8cdd25;
-  filter:blur(35px);
-  z-index:1;
-}
-
-/* India Map Image */
-#indiaMapImg{
-  filter:drop-shadow(0 0 12px #d9bd80aa);
-}
-
-/* TN Overlay */
-#tnDot, #tnLabel{
-  transition:opacity .8s ease;
-}
-
-/* Pin */
-#pin{
-  position:absolute;
-  top:40%;
-  left:58%;
-  font-size:8px;
-  letter-spacing:.2em;
-  color:#f4dfac;
-  opacity:0;
-  transition:opacity 1s ease;
-  z-index:5;
-  text-align:center;
-}
-#pin i{
-  display:block;
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:#f8d78e;
-  box-shadow:0 0 0 8px #f8d78e22,0 0 25px #f8d78e;
-}
-.zoom-label{
-  position:absolute;
-  bottom:5%;
-  font-size:9px;
-  letter-spacing:.24em;
-  color:#cdbb92;
-  z-index:4;
-}
+.earth-glow{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:#5a8cdd25;filter:blur(35px);z-index:1}
+#indiaMapImg{filter:drop-shadow(0 0 12px #d9bd80aa)}
+#tnDot, #tnLabel{transition:opacity .8s ease}
+#pin{position:absolute;top:40%;left:58%;font-size:8px;letter-spacing:.2em;color:#f4dfac;opacity:0;transition:opacity 1s ease;z-index:5;text-align:center}
+#pin i{display:block;width:9px;height:9px;border-radius:50%;background:#f8d78e;box-shadow:0 0 0 8px #f8d78e22,0 0 25px #f8d78e}
+.zoom-label{position:absolute;bottom:5%;font-size:9px;letter-spacing:.24em;color:#cdbb92;z-index:4}
 
 /* Birth */
 .birth{background:radial-gradient(ellipse at 50% 45%,#211b3b 0,#090713 62%)}
@@ -161,7 +77,7 @@ body{position:relative}
 .birthday-line{font:26px 'Cormorant Garamond';margin:8px}
 .happy{font-size:10px;letter-spacing:.35em;color:#d9bd80;margin:28px 0 35px}
 
-/* Cake */
+/* ===== CAKE (UPDATED) ===== */
 .cake-wrap{position:relative;width:230px;height:205px;margin:18px 0 28px;transition:1s}
 .cake-plate{position:absolute;bottom:15px;left:10px;width:210px;height:25px;border-radius:50%;background:linear-gradient(#e8dfd4,#827b82);box-shadow:0 15px 25px #0008}
 .cake-body{position:absolute;bottom:35px;left:35px;width:160px;height:95px;border-radius:15px 15px 24px 24px;background:linear-gradient(90deg,#8d4c68,#e2a7a6 45%,#a45676);box-shadow:inset -15px 0 22px #51243e;transition:1s;transform-origin:bottom center}
@@ -182,9 +98,28 @@ body{position:relative}
 .cake-cut .candle{transform:rotate(-10deg) translateX(20px) translateY(5px)}
 
 /* Confetti */
-.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
 .confetti i{position:absolute;width:6px;height:10px;background:#d9bd80;animation:fall 2.5s ease-out forwards}
 @keyframes fall{to{transform:translateY(90vh) rotate(500deg);opacity:0}}
+
+/* ===== CRACKERS BACKGROUND ===== */
+.crackers-bg{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity 1s ease}
+.crackers-bg.active{opacity:1}
+.crackers-bg i{position:absolute;width:8px;height:8px;border-radius:50%;animation:crackerBurst 2s ease-out infinite}
+@keyframes crackerBurst{
+  0%{transform:translate(0,0) scale(1);opacity:1}
+  100%{transform:translate(var(--tx), var(--ty)) scale(0);opacity:0}
+}
+
+/* ===== HEARTS BACKGROUND ===== */
+.hearts-bg{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity 1s ease}
+.hearts-bg.active{opacity:1}
+.hearts-bg i{position:absolute;font-size:20px;color:#ffb6c1;animation:heartFloat 4s ease-in infinite}
+@keyframes heartFloat{
+  0%{transform:translateY(0) scale(.5);opacity:0}
+  20%{opacity:1}
+  100%{transform:translateY(-100vh) scale(1.2);opacity:0}
+}
 
 /* Photo Reveal Canvas */
 .photo-reveal{position:fixed;inset:0;z-index:15;pointer-events:none;width:100%;height:100%}
