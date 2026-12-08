@@ -7,7 +7,7 @@ body{position:relative}
 @keyframes stars{to{background-position:240px 220px}}
 #starfield{position:fixed;inset:0;pointer-events:none;z-index:0;transition:opacity 2s ease}
 
-/* ===== ROSE PETALS ===== */
+/* ROSE PETALS */
 .petals-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:0;transition:opacity 2s ease}
 .petals-bg.active{opacity:1}
 .petals-bg .rose{position:absolute;width:22px;height:22px;background:radial-gradient(circle at 30% 30%, #ffc0cb, #ff69b4 60%, #c2185b);border-radius:50% 50% 50% 0;transform:rotate(-45deg);opacity:.85;animation:roseFall linear infinite;box-shadow:0 0 10px rgba(255,105,180,.4)}
@@ -100,7 +100,7 @@ body{position:relative}
 .confetti i{position:absolute;width:6px;height:10px;background:#d9bd80;animation:fall 2.5s ease-out forwards}
 @keyframes fall{to{transform:translateY(90vh) rotate(500deg);opacity:0}}
 
-/* ===== ROYAL MODE — ROSE PETALS ===== */
+/* ===== ROYAL MODE (petals) — NOT BOOK ===== */
 body.royal-bg-active{background:linear-gradient(135deg,#2a0e1a 0%,#4a1a2a 50%,#2a0e1a 100%) !important;transition:background 2s ease}
 body.royal-bg-active #stars,body.royal-bg-active #starfield{opacity:0 !important}
 body.royal-bg-active #petalsBg.active{opacity:1}
@@ -133,16 +133,16 @@ body.royal-bg-active #petalsBg.active{opacity:1}
 .book-hearts i{position:absolute;font-size:20px;color:#ff6b9d;animation:bookHeartFloat 2.5s ease-out forwards;pointer-events:none}
 @keyframes bookHeartFloat{0%{transform:translate(0,0) scale(.3);opacity:1}50%{transform:translate(var(--hx,0),-80px) scale(1.2);opacity:1}100%{transform:translate(var(--hx,0),-180px) scale(.8);opacity:0}}
 .book-side-right{display:flex;align-items:center;justify-content:center}
-.book-matter{background:linear-gradient(135deg,rgba(74,26,42,.92),rgba(42,14,26,.95));border:2px solid #ffb6c1;border-radius:8px;padding:40px 30px;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5);min-height:420px}
-.book-page-num{font:10px Manrope;letter-spacing:.2em;color:#ffb6c1;margin-bottom:20px}
-.book-caption{font:24px 'Cormorant Garamond';color:#fff5f5;margin-bottom:30px;line-height:1.4}
+.book-matter{background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(240,248,255,.95));border:2px solid #4682B4;border-radius:8px;padding:40px 30px;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 20px 50px rgba(46,92,138,.4);min-height:420px;color:#1a2a4a;position:relative;z-index:5}
+.book-page-num{font:10px Manrope;letter-spacing:.2em;color:#2E5C8A;margin-bottom:20px}
+.book-caption{font:24px 'Cormorant Garamond';color:#1a2a4a;margin-bottom:30px;line-height:1.4}
 .book-actions{display:flex;gap:15px;margin-bottom:20px}
-.page-arrow{border:1px solid #ffb6c166;background:#2a0e1a;color:#ffb6c1;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:.3s;font-size:18px}
-.page-arrow:hover{background:#ffb6c122}
+.page-arrow{border:1px solid #2E5C8A66;background:#4682B4;color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:.3s;font-size:18px}
+.page-arrow:hover{background:#2E5C8A}
 .page-arrow:disabled{opacity:.35;cursor:not-allowed}
-.book-progress{width:80%;height:3px;background:#ffffff20;border-radius:2px;overflow:hidden;margin-bottom:15px}
-.book-progress span{display:block;height:100%;width:5%;background:#ffb6c1;transition:width .3s}
-.book-help{font-size:9px;color:#c9a0a8;letter-spacing:.1em}
+.book-progress{width:80%;height:3px;background:rgba(46,92,138,.2);border-radius:2px;overflow:hidden;margin-bottom:15px}
+.book-progress span{display:block;height:100%;width:5%;background:#4682B4;transition:width .3s}
+.book-help{font-size:9px;color:#2E5C8A;letter-spacing:.1em}
 
 /* Letter hearts */
 .letter-card{position:relative;overflow:hidden;background:#fff5f5;color:#4a1a2a;border:1px solid #ffb6c1}
@@ -153,21 +153,26 @@ body.royal-bg-active #petalsBg.active{opacity:1}
 .letter-card h2 em{color:#c2185b}
 .letter-sign em{color:#c2185b}
 
-/* ===== BEACH BACKGROUND (Book scene) — STRONG ===== */
-body.royal-bg-active .book-scene.active,
-.book-scene.active{
+/* ===== BEACH BACKGROUND (BOOK SCENE — STRONGEST OVERRIDE) ===== */
+#book.book-scene.active,
+body.royal-bg-active #book.book-scene.active,
+body.royal-bg-active #book.book-scene.royal-mode.active,
+#book.book-scene.royal-mode.active{
   background:linear-gradient(180deg, #87CEEB 0%, #B0E0E6 25%, #F0E68C 50%, #FFE4B5 60%, #4682B4 70%, #2E5C8A 100%) !important;
+  background-color:#87CEEB !important;
   transition:background 2s ease;
   position:relative;
   overflow:hidden;
 }
-.book-scene.active::before{
+
+/* Beach waves */
+#book.book-scene.active::before{
   content:'' !important;position:absolute !important;bottom:0 !important;left:0 !important;
   width:100% !important;height:40% !important;
   background:linear-gradient(180deg, transparent 0%, rgba(70,130,180,.3) 30%, rgba(46,92,138,.6) 60%, rgba(30,60,90,.8) 100%) !important;
   z-index:0 !important;animation:waves 8s ease-in-out infinite !important;transform-origin:bottom center !important;
 }
-.book-scene.active::after{
+#book.book-scene.active::after{
   content:'' !important;position:absolute !important;bottom:0 !important;left:-50% !important;
   width:200% !important;height:25% !important;
   background:repeating-linear-gradient(90deg, transparent 0%, rgba(255,255,255,.2) 10%, transparent 20%) !important;
@@ -176,15 +181,18 @@ body.royal-bg-active .book-scene.active,
 @keyframes waves{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.05)}}
 @keyframes waveScroll{0%{transform:translateX(0)}100%{transform:translateX(25%)}}
 
-.book-scene.active .water-drops{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
-.water-drops i{position:absolute;width:4px;height:12px;background:radial-gradient(circle,#ffffff 0%,#87CEEB 50%,transparent 100%);border-radius:50%;bottom:-20px;animation:dropUp linear infinite;opacity:.8}
+/* Water drops */
+#book.book-scene.active .water-drops{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+#book.book-scene.active .water-drops i{position:absolute;width:4px;height:12px;background:radial-gradient(circle,#ffffff 0%,#87CEEB 50%,transparent 100%);border-radius:50%;bottom:-20px;animation:dropUp linear infinite;opacity:.8}
 @keyframes dropUp{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.8}90%{opacity:.8}100%{transform:translateY(-110vh) scale(.6);opacity:0}}
 
-.book-scene.active .sun-glow{position:absolute;top:5%;right:10%;width:120px;height:120px;background:radial-gradient(circle,#FFD700 0%,#FFA500 40%,transparent 70%);border-radius:50%;filter:blur(20px);opacity:.7;animation:sunPulse 4s ease-in-out infinite;z-index:0}
+/* Sun */
+#book.book-scene.active .sun-glow{position:absolute;top:5%;right:10%;width:120px;height:120px;background:radial-gradient(circle,#FFD700 0%,#FFA500 40%,transparent 70%);border-radius:50%;filter:blur(20px);opacity:.7;animation:sunPulse 4s ease-in-out infinite;z-index:0}
 @keyframes sunPulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:.9;transform:scale(1.1)}}
 
-.book-scene.active .cloud{position:absolute;background:rgba(255,255,255,.8);border-radius:50px;z-index:0;animation:cloudMove linear infinite}
-.book-scene.active .cloud::before,.book-scene.active .cloud::after{content:'';position:absolute;background:rgba(255,255,255,.8);border-radius:50%}
+/* Clouds */
+#book.book-scene.active .cloud{position:absolute;background:rgba(255,255,255,.8);border-radius:50px;z-index:0;animation:cloudMove linear infinite}
+#book.book-scene.active .cloud::before,#book.book-scene.active .cloud::after{content:'';position:absolute;background:rgba(255,255,255,.8);border-radius:50%}
 .cloud1{top:10%;left:-15%;width:120px;height:30px;animation-duration:30s}
 .cloud1::before{width:50px;height:50px;top:-25px;left:15px}
 .cloud1::after{width:70px;height:70px;top:-35px;left:45px}
@@ -193,20 +201,21 @@ body.royal-bg-active .book-scene.active,
 .cloud2::after{width:60px;height:60px;top:-30px;left:35px}
 @keyframes cloudMove{0%{transform:translateX(0)}100%{transform:translateX(120vw)}}
 
-.book-scene.active .book-layout{position:relative;z-index:5}
-.book-scene.active .eyebrow,
-.book-scene.active .section-title,
-.book-scene.active .muted{position:relative;z-index:5;color:#1a2a4a !important;text-shadow:0 1px 3px rgba(255,255,255,.6)}
-.book-scene.active .section-title em{color:#2E5C8A !important}
-.book-scene.active .book-image-wrap{border-color:#4682B4 !important;background:#ffffff !important;box-shadow:0 20px 50px rgba(46,92,138,.4) !important}
-.book-scene.active .book-matter{background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(240,248,255,.95)) !important;border-color:#4682B4 !important;color:#1a2a4a !important}
-.book-scene.active .book-caption{color:#1a2a4a !important}
-.book-scene.active .book-page-num{color:#2E5C8A !important}
-.book-scene.active .book-help{color:#2E5C8A !important}
-.book-scene.active .page-arrow{background:#4682B4 !important;color:#fff !important;border-color:#2E5C8A !important}
-.book-scene.active .page-arrow:hover{background:#2E5C8A !important}
-.book-scene.active .book-progress{background:rgba(46,92,138,.2) !important}
-.book-scene.active .book-progress span{background:#4682B4 !important}
+/* Book content z-index */
+#book.book-scene.active .book-layout{position:relative;z-index:5}
+#book.book-scene.active .eyebrow,
+#book.book-scene.active .section-title,
+#book.book-scene.active .muted{position:relative;z-index:5;color:#1a2a4a !important;text-shadow:0 1px 3px rgba(255,255,255,.6)}
+#book.book-scene.active .section-title em{color:#2E5C8A !important}
+#book.book-scene.active .book-image-wrap{border-color:#4682B4 !important;background:#ffffff !important;box-shadow:0 20px 50px rgba(46,92,138,.4) !important}
+#book.book-scene.active .book-matter{background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(240,248,255,.95)) !important;border-color:#4682B4 !important;color:#1a2a4a !important}
+#book.book-scene.active .book-caption{color:#1a2a4a !important}
+#book.book-scene.active .book-page-num{color:#2E5C8A !important}
+#book.book-scene.active .book-help{color:#2E5C8A !important}
+#book.book-scene.active .page-arrow{background:#4682B4 !important;color:#fff !important;border-color:#2E5C8A !important}
+#book.book-scene.active .page-arrow:hover{background:#2E5C8A !important}
+#book.book-scene.active .book-progress{background:rgba(46,92,138,.2) !important}
+#book.book-scene.active .book-progress span{background:#4682B4 !important}
 
 /* Photo Reveal */
 .photo-reveal{position:fixed;inset:0;z-index:15;pointer-events:none;width:100%;height:100%}
@@ -227,8 +236,8 @@ body.royal-bg-active .book-scene.active,
 .future-copy,.final-copy{font:19px/1.8 'Cormorant Garamond';color:#bdb4c7;margin:30px 0 38px}
 
 /* Letter */
-.letter-card{width:min(650px,100%);color:#332936;text-align:left;padding:clamp(25px,5vw,55px);box-shadow:0 25px 90px #0008;position:relative}
-.letter-top{font-size:8px;letter-spacing:.25em;border-bottom:1px solid #cbb99f;padding-bottom:15px}
+.letter-card{width:min(650px,100%);text-align:left;padding:clamp(25px,5vw,55px);box-shadow:0 25px 90px #0008;position:relative}
+.letter-top{font-size:8px;letter-spacing:.25em;padding-bottom:15px}
 .letter-top span{float:right}
 .letter-card h2{font:42px 'Cormorant Garamond';margin:28px 0 18px}
 .letter-card p{font:16px/1.8 'Cormorant Garamond';margin:0 0 15px}
