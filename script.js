@@ -70,23 +70,13 @@ function setupBeachBackground(){
   
   console.log('🏖️ Setting up beach background...');
   
-  if (!bookScene.querySelector('.sun-glow')) {
-    const sun = document.createElement('div');
-    sun.className = 'sun-glow';
-    bookScene.appendChild(sun);
-  }
-  if (!bookScene.querySelector('.cloud1')) {
-    const c1 = document.createElement('div');
-    c1.className = 'cloud cloud1';
-    bookScene.appendChild(c1);
-    const c2 = document.createElement('div');
-    c2.className = 'cloud cloud2';
-    bookScene.appendChild(c2);
-  }
-  if (!bookScene.querySelector('.water-drops')) {
-    const drops = document.createElement('div');
-    drops.className = 'water-drops';
-    bookScene.appendChild(drops);
+  // FORCE BEACH BACKGROUND
+  bookScene.style.background = 'linear-gradient(180deg, #87CEEB 0%, #B0E0E6 25%, #F0E68C 50%, #FFE4B5 60%, #4682B4 70%, #2E5C8A 100%)';
+  bookScene.style.backgroundColor = '#87CEEB';
+  
+  // Water drops
+  const drops = document.getElementById('waterDrops');
+  if (drops && drops.children.length === 0) {
     for (let i = 0; i < 30; i++) {
       const drop = document.createElement('i');
       drop.style.left = Math.random() * 100 + '%';
@@ -97,6 +87,7 @@ function setupBeachBackground(){
       drops.appendChild(drop);
     }
   }
+  
   console.log('✅ Beach ready!');
 }
 
@@ -441,18 +432,4 @@ if (bookImageWrap) {
 }
 
 let autoHeartInterval = null;
-const bookSceneEl = $('#book');
-if (bookSceneEl) {
-  new MutationObserver(() => {
-    if (bookSceneEl.classList.contains('active')) {
-      showPage();
-      if (!autoHeartInterval) {
-        autoHeartInterval = setInterval(() => {
-          if (!bookHearts) return;
-          const heart = document.createElement('i');
-          heart.textContent = '❤';
-          heart.style.left = Math.random()*100+'%';
-          heart.style.bottom = '0';
-          heart.style.top = 'auto';
-          heart.style.fontSize = (12+Math.random()*12)+'px';
-          heart.style.color = ['#ff6b9d','#ff149
+const book
