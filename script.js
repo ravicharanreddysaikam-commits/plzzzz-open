@@ -34,43 +34,35 @@ document.head.append(styleEl);
 // ===== BEGIN → Journey =====
 $('#beginBtn').addEventListener('click', () => go('journey'));
 
-// ===== FIXED Cinematic Zoom Sequence =====
+// ===== Cinematic Zoom Sequence (FINAL) =====
 const zoomBtn = document.getElementById('zoomBtn');
 if (zoomBtn) {
   zoomBtn.addEventListener('click', function () {
     console.log('✅ Zoom button clicked');
 
-    const earthLayer = document.getElementById('earthLayer');
-    const indiaSvg   = document.getElementById('indiaSvg');
-    const indiaPath  = document.getElementById('indiaPath');
-    const tnDot      = document.getElementById('tnDot');
-    const tnLabel    = document.getElementById('tnLabel');
-    const pin        = document.getElementById('pin');
-    const stage      = document.getElementById('cosmosStage');
-    const copy       = document.querySelector('#journey .journey-copy');
+    const earthLayer  = document.getElementById('earthLayer');
+    const indiaMapImg = document.getElementById('indiaMapImg');
+    const tnDot       = document.getElementById('tnDot');
+    const tnLabel     = document.getElementById('tnLabel');
+    const pin         = document.getElementById('pin');
+    const stage       = document.getElementById('cosmosStage');
+    const copy        = document.querySelector('#journey .journey-copy');
 
     if (!earthLayer) { console.error('❌ earthLayer not found'); return; }
 
-    // Disable button to prevent double click
     zoomBtn.disabled = true;
     zoomBtn.style.opacity = '.5';
     zoomBtn.style.pointerEvents = 'none';
 
-    // STEP 1: Globe zoom out (smooth)
+    // STEP 1: Globe zoom out
     console.log('➡️ STEP 1: Globe zoom');
-    earthLayer.style.transition = 'transform 1.6s cubic-bezier(.6,0,.4,1), opacity 1.6s ease';
     earthLayer.style.transform = 'scale(4)';
     earthLayer.style.opacity = '0';
 
-    // STEP 2: India map draw
+    // STEP 2: India map fade in
     setTimeout(function () {
-      console.log('➡️ STEP 2: India map draw');
-      if (indiaSvg) indiaSvg.style.opacity = '1';
-      if (indiaPath) {
-        indiaPath.style.transition = 'stroke-dashoffset 2.2s ease-in-out';
-        indiaPath.style.strokeDashoffset = '0';
-        indiaPath.style.filter = 'drop-shadow(0 0 12px #d9bd80)';
-      }
+      console.log('➡️ STEP 2: India map fade in');
+      if (indiaMapImg) indiaMapImg.style.opacity = '1';
     }, 1200);
 
     // STEP 3: TN dot + label
@@ -86,7 +78,7 @@ if (zoomBtn) {
       if (pin) pin.style.opacity = '1';
     }, 3200);
 
-    // STEP 5: Fade out stage then go to Birth
+    // STEP 5: Fade out → Birth
     setTimeout(function () {
       console.log('➡️ STEP 5: Transition to Birth');
       if (stage) {
@@ -99,31 +91,23 @@ if (zoomBtn) {
       }
 
       setTimeout(function () {
-        go('birth');
+        document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+        const birthScene = document.getElementById('birth');
+        if (birthScene) birthScene.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
 
-        // Reset journey for replay
+        // Reset for replay
         setTimeout(function () {
           if (earthLayer) {
             earthLayer.style.transform = '';
             earthLayer.style.opacity = '';
-            earthLayer.style.transition = '';
           }
-          if (indiaSvg) indiaSvg.style.opacity = '0';
-          if (indiaPath) {
-            indiaPath.style.strokeDashoffset = '1500';
-            indiaPath.style.filter = 'drop-shadow(0 0 8px #d9bd80aa)';
-          }
+          if (indiaMapImg) indiaMapImg.style.opacity = '0';
           if (tnDot) tnDot.setAttribute('opacity', '0');
           if (tnLabel) tnLabel.setAttribute('opacity', '0');
           if (pin) pin.style.opacity = '0';
-          if (stage) {
-            stage.style.opacity = '';
-            stage.style.transition = '';
-          }
-          if (copy) {
-            copy.style.opacity = '';
-            copy.style.transition = '';
-          }
+          if (stage) stage.style.opacity = '';
+          if (copy) copy.style.opacity = '';
           zoomBtn.disabled = false;
           zoomBtn.style.opacity = '';
           zoomBtn.style.pointerEvents = '';
@@ -131,8 +115,6 @@ if (zoomBtn) {
       }, 900);
     }, 3800);
   });
-} else {
-  console.error('❌ zoomBtn not found in DOM');
 }
 
 // ===== Data-next buttons =====
@@ -186,6 +168,67 @@ if (cutBtn) {
       go('timeline');
     }, 3000);
   });
+}
+
+// ===== Photo Reveal Canvas =====
+function triggerPhotoReveal(){
+  const canvas = $('#photoReveal');
+  if (!canvas) return;
+  canvas.classList.remove('hidden');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2;
+  const maxR = Math.min(canvas.width, canvas.height) * 0.3;
+
+  const dots = [];
+  const totalDots = 400;
+  for(let i = 0; i < totalDots; i++){
+    const angle = Math.random() * Math.PI * 2;
+    const radius = Math.sqrt(Math.random()) * maxR;
+    dots.push({
+      x: cx + Math.cos(angle) * radius,
+      y: cy + Math.sin(angle) * radius,
+      targetX: cx + Math.cos(angle) * radius,
+      targetY: cy + Math.sin(angle) * radius,
+      startX: Math.random() * canvas.width,
+      startY: Math.random() * canvas.height,
+      size: 1.5 + Math.random() * 2.5,
+      color: ['#d9bd80','#f4d995','#e2a7a6','#fff','#b9a2d7'][Math.floor(Math.random()*5)],
+      progress: 0
+    });
+  }
+
+  let startTime = performance.now();
+  const duration = 2000;
+
+  function animate(now){
+    const t = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    dots.forEach(d => {
+      d.progress = eased;
+      const x = d.startX + (d.targetX - d.startX) * eased;
+      const y = d.startY + (d.targetY - d.startY) * eased;
+      ctx.beginPath();
+      ctx.arc(x, y, d.size, 0, Math.PI * 2);
+      ctx.fillStyle = d.color;
+      ctx.globalAlpha = 0.9;
+      ctx.fill();
+    });
+
+    if(t < 1) requestAnimationFrame(animate);
+    else {
+      setTimeout(() => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.classList.add('hidden');
+      }, 600);
+    }
+  }
+  requestAnimationFrame(animate);
 }
 
 // ===== Book logic =====
