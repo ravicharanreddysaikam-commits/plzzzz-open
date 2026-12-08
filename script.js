@@ -34,29 +34,42 @@ document.head.append(styleEl);
 // ===== BEGIN → Journey =====
 $('#beginBtn').addEventListener('click', () => go('journey'));
 
-// ===== Cinematic Zoom Sequence =====
+// ===== Cinematic Zoom Sequence (FIXED) =====
 $('#zoomBtn').addEventListener('click', () => {
-  const earth = $('#earth');
-  const indiaMap = $('#indiaMap');
-  const pin = $('#pin');
+  console.log('Zoom started'); // debug
 
-  // Step 1: Earth zooms in
-  earth.classList.add('zoomed');
+  const globeWrap = $('#globeWrap');
+  const indiaSvg  = $('#indiaSvg');
+  const indiaPath = $('#indiaPath');
+  const tnDot     = $('#tnDot');
+  const tnLabel   = $('#tnLabel');
+  const pin       = $('#pin');
 
-  // Step 2: After zoom, show India map
+  // 1. Globe zooms in (scale up + fade)
+  globeWrap.classList.add('zoom');
+
+  // 2. India map draw (SVG stroke animation)
   setTimeout(() => {
-    indiaMap.classList.add('show');
-  }, 1200);
+    indiaSvg.classList.add('show');
+  }, 900);
 
-  // Step 3: After map draws, drop the pin
+  // 3. TN dot + label appear
+  setTimeout(() => {
+    tnDot.setAttribute('opacity', '1');
+    tnLabel.setAttribute('opacity', '1');
+    tnDot.style.transition = 'opacity .8s';
+    tnLabel.style.transition = 'opacity .8s';
+  }, 2200);
+
+  // 4. Pin drop
   setTimeout(() => {
     pin.classList.add('show');
-  }, 2600);
+  }, 2700);
 
-  // Step 4: Black screen → Birth scene
+  // 5. Go to Birth scene (with fade)
   setTimeout(() => {
     go('birth');
-  }, 3600);
+  }, 3800);
 });
 
 // ===== Data-next buttons =====
