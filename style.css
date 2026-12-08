@@ -42,7 +42,7 @@ body{position:relative}
 .bottom-hint{position:absolute;bottom:32px;font-size:8px;letter-spacing:.25em;color:#797286}
 .bottom-hint span{color:#d9bd80;margin-left:8px}
 
-/* ===== Journey / Globe (FINAL FIX) ===== */
+/* ===== Journey / Globe (FINAL) ===== */
 .journey-copy{
   position:relative;
   z-index:5;
@@ -100,26 +100,18 @@ body{position:relative}
   filter:blur(35px);
   z-index:1;
 }
-#indiaSvg{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  padding:8%;
-  pointer-events:none;
-  opacity:0;
-  transition:opacity 1s ease;
-  z-index:3;
+
+/* India Map Image */
+#indiaMapImg{
+  filter:drop-shadow(0 0 12px #d9bd80aa);
 }
-#indiaPath{
-  stroke-dasharray:1500;
-  stroke-dashoffset:1500;
-  filter:drop-shadow(0 0 8px #d9bd80aa);
-  transition:stroke-dashoffset 2.2s ease-in-out;
-}
+
+/* TN Overlay */
 #tnDot, #tnLabel{
   transition:opacity .8s ease;
 }
+
+/* Pin */
 #pin{
   position:absolute;
   top:40%;
@@ -129,7 +121,7 @@ body{position:relative}
   color:#f4dfac;
   opacity:0;
   transition:opacity 1s ease;
-  z-index:4;
+  z-index:5;
   text-align:center;
 }
 #pin i{
