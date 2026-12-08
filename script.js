@@ -1,7 +1,6 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
-// ===== Scene navigation =====
 const scenes = $$('.scene');
 function go(id){
   scenes.forEach(s => s.classList.toggle('active', s.id === id));
@@ -18,7 +17,6 @@ function go(id){
   }
 }
 
-// ===== Starfield =====
 (function buildStarfield(){
   const root = $('#starfield');
   if (!root) return;
@@ -32,7 +30,6 @@ const styleEl = document.createElement('style');
 styleEl.textContent = '@keyframes twinkle{to{opacity:.08;transform:scale(.5)}}';
 document.head.append(styleEl);
 
-// ===== ROSE PETALS =====
 const petalsBg = $('#petalsBg');
 let petalInterval = null;
 
@@ -63,7 +60,6 @@ function createRose(initial){
   setTimeout(() => rose.remove(), 16000);
 }
 
-// ===== BEACH BACKGROUND =====
 function setupBeachBackground(){
   const bookScene = document.getElementById('book');
   if (!bookScene) return;
@@ -71,7 +67,6 @@ function setupBeachBackground(){
   bookScene.style.background = 'linear-gradient(180deg, #87CEEB 0%, #B0E0E6 25%, #F0E68C 50%, #FFE4B5 60%, #4682B4 70%, #2E5C8A 100%)';
   bookScene.style.backgroundColor = '#87CEEB';
   
-  // Wave drops (bottom up)
   const drops = document.getElementById('waterDrops');
   if (drops && drops.children.length === 0) {
     for (let i = 0; i < 30; i++) {
@@ -85,7 +80,6 @@ function setupBeachBackground(){
     }
   }
   
-  // 6 screen drops (top down)
   const screenDrops = document.getElementById('screenDrops');
   if (screenDrops && screenDrops.children.length === 0) {
     for (let i = 0; i < 6; i++) {
@@ -99,10 +93,8 @@ function setupBeachBackground(){
   console.log('✅ Beach ready!');
 }
 
-// ===== BEGIN =====
 $('#beginBtn').addEventListener('click', () => go('journey'));
 
-// ===== ZOOM SEQUENCE (MAP — SAME) =====
 const zoomBtn = document.getElementById('zoomBtn');
 if (zoomBtn) {
   zoomBtn.addEventListener('click', function () {
@@ -172,12 +164,11 @@ if (zoomBtn) {
   });
 }
 
-// ===== Data-next =====
 $$('[data-next]').forEach(btn => {
   btn.addEventListener('click', () => go(btn.dataset.next));
 });
 
-// ===== CRACKERS + PHOTO FACE REVEAL =====
+// ===== CRACKERS + PHOTO DOTS =====
 const crackerCanvas = $('#crackerCanvas');
 let crackerCtx = null;
 let crackerParticles = [];
@@ -185,7 +176,6 @@ let crackerAnimId = null;
 let crackerActive = false;
 let crackerStartTime = 0;
 let faceRevealDone = false;
-let faceImageData = null;
 
 function initCrackerCanvas(){
   if (!crackerCanvas) return;
@@ -310,7 +300,6 @@ function animateCrackers(now){
   crackerAnimId = requestAnimationFrame(animateCrackers);
 }
 
-// 🔥 PHOTO DOTS ART — Load image and sample pixels
 function revealPhotoInDots(){
   const img = new Image();
   img.crossOrigin = 'anonymous';
@@ -341,7 +330,6 @@ function revealPhotoInDots(){
     console.log('📸 Photo dots revealed!');
   };
   img.onerror = () => {
-    // Fallback — circle
     const w = crackerCanvas.width, h = crackerCanvas.height;
     const cx = w/2, cy = h/2;
     const radius = Math.min(w,h)*0.28;
@@ -369,7 +357,6 @@ function stopCrackers(){
   }, 3000);
 }
 
-// ===== CAKE =====
 const cakePrompt = $('#cakePrompt');
 const flame = $('#flame');
 let candleTimer = null;
@@ -406,4 +393,31 @@ $('#cutBtn').addEventListener('click', () => {
     p.style.left = Math.random()*100+'%';
     p.style.top = Math.random()*20+'%';
     p.style.animationDelay = Math.random()*.6+'s';
-    p.style.background = ['#d9bd80','#f4d995','#e
+    p.style.background = ['#d9bd80','#f4d995','#e2a7a6','#b9a2d7','#fff'][Math.floor(Math.random()*5)];
+    p.style.transform = `rotate(${Math.random()*180}deg)`;
+    confetti.append(p);
+  }
+
+  startCrackers();
+
+  setTimeout(() => {
+    stopCrackers();
+    go('timeline');
+  }, 9000);
+});
+
+// ===== BOOK =====
+let page = 1;
+const captions = [
+  'A little moment, a forever memory.',
+  'A smile worth saving.',
+  'One more page of your story.',
+  'A day to remember.',
+  'A beautiful piece of you.'
+];
+
+function showPage(){
+  const img = $('#bookImage');
+  const placeholder = $('#bookImagePlaceholder');
+  if (!img) return;
+  $('#bookPageNum').textContent = String(page).padStart
