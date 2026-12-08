@@ -299,11 +299,15 @@ function animateCrackers(now){
   crackerAnimId = requestAnimationFrame(animateCrackers);
 }
 
+// 🔥 PHOTO DOTS ART — 1.jpg use
 function revealPhotoInDots(){
+  console.log('📸 revealPhotoInDots() called');
+  
   const img = new Image();
-  img.crossOrigin = 'anonymous';
-  img.src = 'assets/photos/1.jpg';  // 👈 1.jpg use chey
+  img.src = 'assets/photos/1.jpg';
+  
   img.onload = () => {
+    console.log('✅ 1.jpg loaded!');
     const w = crackerCanvas.width, h = crackerCanvas.height;
     const off = document.createElement('canvas');
     off.width = 80; off.height = 80;
@@ -314,6 +318,7 @@ function revealPhotoInDots(){
     const cx = w/2, cy = h/2;
     const maxSize = Math.min(w, h) * 0.7;
     
+    let dotCount = 0;
     for (let y = 0; y < 80; y += 2) {
       for (let x = 0; x < 80; x += 2) {
         const i = (y * 80 + x) * 4;
@@ -323,12 +328,15 @@ function revealPhotoInDots(){
           const py = cy + (y / 80 - 0.5) * maxSize;
           const color = 'rgb(' + r + ',' + g + ',' + b + ')';
           crackerParticles.push(new CrackerParticle(px, py, color, 'face'));
+          dotCount++;
         }
       }
     }
-    console.log('📸 Photo dots revealed!');
+    console.log('📸 Dots created:', dotCount);
   };
+  
   img.onerror = () => {
+    console.error('❌ 1.jpg failed! Check assets/photos/1.jpg');
     const w = crackerCanvas.width, h = crackerCanvas.height;
     const cx = w/2, cy = h/2;
     const radius = Math.min(w,h)*0.28;
@@ -337,6 +345,7 @@ function revealPhotoInDots(){
       const r = Math.sqrt(Math.random()) * radius;
       crackerParticles.push(new CrackerParticle(cx + Math.cos(angle)*r, cy + Math.sin(angle)*r, '#ffb6c1', 'face'));
     }
+    console.log('🎨 Fallback dots created');
   };
 }
 
