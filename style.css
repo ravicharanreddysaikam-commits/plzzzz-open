@@ -237,4 +237,4 @@ body{position:relative}
 .future-copy,.final-copy{font:19px/1.8 'Cormorant Garamond';color:#bdb4c7;margin:30px 0 38px}
 
 /* Letter */
-.letter-card{width:min(650px,100%);background:#eee6d8;color:#332936;text-align
+.letter-card{width:min(650px,100%);background:#eee6d8;color:#332936;text-align:left;padding:clamp(25
