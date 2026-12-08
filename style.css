@@ -100,7 +100,7 @@ body{position:relative}
 .confetti i{position:absolute;width:6px;height:10px;background:#d9bd80;animation:fall 2.5s ease-out forwards}
 @keyframes fall{to{transform:translateY(90vh) rotate(500deg);opacity:0}}
 
-/* ===== ROYAL MODE (petals) — NOT BOOK ===== */
+/* ROYAL MODE */
 body.royal-bg-active{background:linear-gradient(135deg,#2a0e1a 0%,#4a1a2a 50%,#2a0e1a 100%) !important;transition:background 2s ease}
 body.royal-bg-active #stars,body.royal-bg-active #starfield{opacity:0 !important}
 body.royal-bg-active #petalsBg.active{opacity:1}
@@ -153,7 +153,7 @@ body.royal-bg-active #petalsBg.active{opacity:1}
 .letter-card h2 em{color:#c2185b}
 .letter-sign em{color:#c2185b}
 
-/* ===== BEACH BACKGROUND (BOOK SCENE — STRONGEST OVERRIDE) ===== */
+/* BEACH BACKGROUND */
 #book.book-scene.active,
 body.royal-bg-active #book.book-scene.active,
 body.royal-bg-active #book.book-scene.royal-mode.active,
@@ -186,6 +186,11 @@ body.royal-bg-active #book.book-scene.royal-mode.active,
 #book.book-scene.active .water-drops i{position:absolute;width:4px;height:12px;background:radial-gradient(circle,#ffffff 0%,#87CEEB 50%,transparent 100%);border-radius:50%;bottom:-20px;animation:dropUp linear infinite;opacity:.8}
 @keyframes dropUp{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.8}90%{opacity:.8}100%{transform:translateY(-110vh) scale(.6);opacity:0}}
 
+/* 6 drops on screen */
+#book.book-scene.active .screen-drops{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+#book.book-scene.active .screen-drops i{position:absolute;width:8px;height:14px;background:radial-gradient(circle,#ffffff 0%,#87CEEB 50%,transparent 100%);border-radius:50%;top:-20px;animation:dropDown linear infinite;opacity:.7}
+@keyframes dropDown{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.7}90%{opacity:.7}100%{transform:translateY(110vh) scale(.8);opacity:0}}
+
 /* Sun */
 #book.book-scene.active .sun-glow{position:absolute;top:5%;right:10%;width:120px;height:120px;background:radial-gradient(circle,#FFD700 0%,#FFA500 40%,transparent 70%);border-radius:50%;filter:blur(20px);opacity:.7;animation:sunPulse 4s ease-in-out infinite;z-index:0}
 @keyframes sunPulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:.9;transform:scale(1.1)}}
@@ -201,14 +206,13 @@ body.royal-bg-active #book.book-scene.royal-mode.active,
 .cloud2::after{width:60px;height:60px;top:-30px;left:35px}
 @keyframes cloudMove{0%{transform:translateX(0)}100%{transform:translateX(120vw)}}
 
-/* Book content z-index */
+/* Book content */
 #book.book-scene.active .book-layout{position:relative;z-index:5}
 #book.book-scene.active .eyebrow,
 #book.book-scene.active .section-title,
 #book.book-scene.active .muted{position:relative;z-index:5;color:#1a2a4a !important;text-shadow:0 1px 3px rgba(255,255,255,.6)}
 #book.book-scene.active .section-title em{color:#2E5C8A !important}
 #book.book-scene.active .book-image-wrap{border-color:#4682B4 !important;background:#ffffff !important;box-shadow:0 20px 50px rgba(46,92,138,.4) !important}
-#book.book-scene.active .book-matter{background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(240,248,255,.95)) !important;border-color:#4682B4 !important;color:#1a2a4a !important}
 #book.book-scene.active .book-caption{color:#1a2a4a !important}
 #book.book-scene.active .book-page-num{color:#2E5C8A !important}
 #book.book-scene.active .book-help{color:#2E5C8A !important}
@@ -216,6 +220,12 @@ body.royal-bg-active #book.book-scene.royal-mode.active,
 #book.book-scene.active .page-arrow:hover{background:#2E5C8A !important}
 #book.book-scene.active .book-progress{background:rgba(46,92,138,.2) !important}
 #book.book-scene.active .book-progress span{background:#4682B4 !important}
+
+#futureBtn{
+  margin-top: 40px !important;
+  position: relative;
+  z-index: 10;
+}
 
 /* Photo Reveal */
 .photo-reveal{position:fixed;inset:0;z-index:15;pointer-events:none;width:100%;height:100%}
