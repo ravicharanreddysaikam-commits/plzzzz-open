@@ -11,6 +11,7 @@ function go(id){
 // ===== Starfield background (animated) =====
 (function buildStarfield(){
   const root = $('#starfield');
+  if (!root) return;
   for(let i = 0; i < 120; i++){
     const s = document.createElement('i');
     s.style.cssText = `
@@ -32,9 +33,10 @@ styleEl.textContent = '@keyframes twinkle{to{opacity:.08;transform:scale(.5)}}';
 document.head.append(styleEl);
 
 // ===== BEGIN → Journey =====
-$('#beginBtn').addEventListener('click', () => go('journey'));
+const beginBtn = $('#beginBtn');
+if (beginBtn) beginBtn.addEventListener('click', () => go('journey'));
 
-// ===== Cinematic Zoom Sequence (FINAL with TN Zoom → Birth) =====
+// ===== Cinematic Zoom Sequence =====
 const zoomBtn = document.getElementById('zoomBtn');
 if (zoomBtn) {
   zoomBtn.addEventListener('click', function () {
@@ -57,19 +59,16 @@ if (zoomBtn) {
     zoomBtn.style.pointerEvents = 'none';
 
     // STEP 1: Globe zoom out
-    console.log('➡️ STEP 1: Globe zoom');
     earthLayer.style.transform = 'scale(4)';
     earthLayer.style.opacity = '0';
 
     // STEP 2: India map fade in
     setTimeout(function () {
-      console.log('➡️ STEP 2: India map fade in');
       if (indiaMapImg) indiaMapImg.style.opacity = '1';
     }, 1200);
 
-    // STEP 3: TN border + dot + label + highlight
+    // STEP 3: TN border + dot + label
     setTimeout(function () {
-      console.log('➡️ STEP 3: TN border + dot + label');
       if (tnBorder)    tnBorder.setAttribute('opacity', '1');
       if (tnHighlight) tnHighlight.setAttribute('opacity', '1');
       if (tnDot)       tnDot.setAttribute('opacity', '1');
@@ -78,96 +77,53 @@ if (zoomBtn) {
 
     // STEP 4: Pin drop
     setTimeout(function () {
-      console.log('➡️ STEP 4: Pin drop');
       if (pin) pin.style.opacity = '1';
     }, 3200);
 
-    // STEP 5: ZOOM INTO TAMIL NADU
+    // STEP 5: Zoom into TN
     setTimeout(function () {
-      console.log('➡️ STEP 5: Zoom into Tamil Nadu');
       if (stage) {
         stage.style.transition = 'transform 2s cubic-bezier(.6,0,.4,1), opacity 1.5s ease';
         stage.style.transformOrigin = '41% 85%';
         stage.style.transform = 'scale(4)';
       }
-      if (tnLabel) {
-        tnLabel.style.transition = 'opacity .5s ease';
-        tnLabel.style.opacity = '0';
-      }
+      if (tnLabel) tnLabel.style.opacity = '0';
       if (tnDot) {
         tnDot.setAttribute('r', '12');
         tnDot.style.filter = 'drop-shadow(0 0 25px #ffd47a)';
       }
-      if (pin) {
-        pin.style.transition = 'opacity .5s ease';
-        pin.style.opacity = '0';
-      }
-      if (tnHighlight) {
-        tnHighlight.style.transition = 'opacity .8s ease';
-        tnHighlight.style.opacity = '0';
-      }
+      if (pin) pin.style.opacity = '0';
+      if (tnHighlight) tnHighlight.style.opacity = '0';
     }, 3800);
 
     // STEP 6: Fade to black
     setTimeout(function () {
-      console.log('➡️ STEP 6: Fade to black');
       if (stage) {
         stage.style.transition = 'opacity 1s ease';
         stage.style.opacity = '0';
       }
-      if (copy) {
-        copy.style.transition = 'opacity .8s ease';
-        copy.style.opacity = '0';
-      }
-      document.body.style.transition = 'background 1s ease';
+      if (copy) copy.style.opacity = '0';
       document.body.style.background = '#000';
     }, 5200);
 
     // STEP 7: Birth scene
     setTimeout(function () {
-      console.log('➡️ STEP 7: Birth scene');
       document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
       const birthScene = document.getElementById('birth');
       if (birthScene) birthScene.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
-      // Reset for replay
       setTimeout(function () {
         document.body.style.background = '';
-        document.body.style.transition = '';
-        if (earthLayer) {
-          earthLayer.style.transform = '';
-          earthLayer.style.opacity = '';
-        }
+        if (earthLayer) { earthLayer.style.transform = ''; earthLayer.style.opacity = ''; }
         if (indiaMapImg) indiaMapImg.style.opacity = '0';
-        if (tnDot) {
-          tnDot.setAttribute('opacity', '0');
-          tnDot.setAttribute('r', '6');
-          tnDot.style.filter = 'drop-shadow(0 0 8px #ffd47a)';
-        }
-        if (tnLabel) {
-          tnLabel.setAttribute('opacity', '0');
-          tnLabel.style.opacity = '';
-        }
-        if (tnBorder)    tnBorder.setAttribute('opacity', '0');
-        if (tnHighlight) {
-          tnHighlight.setAttribute('opacity', '0');
-          tnHighlight.style.opacity = '';
-        }
-        if (pin) {
-          pin.style.opacity = '0';
-          pin.style.transition = '';
-        }
-        if (stage) {
-          stage.style.opacity = '';
-          stage.style.transform = '';
-          stage.style.transition = '';
-          stage.style.transformOrigin = '';
-        }
-        if (copy) {
-          copy.style.opacity = '';
-          copy.style.transition = '';
-        }
+        if (tnDot) { tnDot.setAttribute('opacity', '0'); tnDot.setAttribute('r', '6'); }
+        if (tnLabel) tnLabel.setAttribute('opacity', '0');
+        if (tnBorder) tnBorder.setAttribute('opacity', '0');
+        if (tnHighlight) tnHighlight.setAttribute('opacity', '0');
+        if (pin) pin.style.opacity = '0';
+        if (stage) { stage.style.opacity = ''; stage.style.transform = ''; stage.style.transition = ''; stage.style.transformOrigin = ''; }
+        if (copy) copy.style.opacity = '';
         zoomBtn.disabled = false;
         zoomBtn.style.opacity = '';
         zoomBtn.style.pointerEvents = '';
@@ -181,10 +137,9 @@ $$('[data-next]').forEach(btn => {
   btn.addEventListener('click', () => go(btn.dataset.next));
 });
 
-// ===== Cake logic (UPDATED — 3 sec candle off, crackers, hearts) =====
+// ===== Cake logic =====
 const cakePrompt = $('#cakePrompt');
 const flame = $('#flame');
-const cakeWrap = $('#cakeWrap');
 const crackersBg = $('#crackersBg');
 const heartsBg = $('#heartsBg');
 let blowTimer = null;
@@ -193,7 +148,6 @@ let crackerInterval = null;
 let heartInterval = null;
 
 function startCakeSequence(){
-  clearTimeout(blowTimer);
   clearTimeout(candleTimer);
   clearInterval(crackerInterval);
   clearInterval(heartInterval);
@@ -203,31 +157,26 @@ function startCakeSequence(){
   
   // 3 seconds tarvata candle off + crackers + hearts
   candleTimer = setTimeout(() => {
-    // Candle flame off
     if (flame) {
       flame.style.transition = 'opacity .5s ease, transform .5s ease';
       flame.style.opacity = '0';
       flame.style.transform = 'scale(0)';
     }
     
-    // Crackers start
     if (crackersBg) {
       crackersBg.classList.add('active');
       createCrackers();
     }
     
-    // Hearts start
     if (heartsBg) {
       heartsBg.classList.add('active');
       createHearts();
     }
     
-    // Change prompt
     if (cakePrompt) cakePrompt.textContent = 'Now, please cut the cake.';
   }, 3000);
 }
 
-// Create crackers
 function createCrackers(){
   if (!crackersBg) return;
   crackersBg.innerHTML = '';
@@ -251,11 +200,9 @@ function createCrackers(){
     crackersBg.appendChild(cracker);
   }
   
-  // Repeat crackers every 2 seconds
   crackerInterval = setInterval(createCrackers, 2000);
 }
 
-// Create hearts
 function createHearts(){
   if (!heartsBg) return;
   heartsBg.innerHTML = '';
@@ -275,7 +222,6 @@ function createHearts(){
     heartsBg.appendChild(heart);
   }
   
-  // Repeat hearts every 4 seconds
   heartInterval = setInterval(createHearts, 4000);
 }
 
@@ -308,10 +254,8 @@ if (cutBtn) {
       }
     }
 
-    // 3 seconds tarvata timeline ki vellu
     setTimeout(() => {
       go('timeline');
-      // Reset crackers + hearts
       if (crackersBg) crackersBg.classList.remove('active');
       if (heartsBg) heartsBg.classList.remove('active');
       clearInterval(crackerInterval);
@@ -334,20 +278,16 @@ function triggerPhotoReveal(){
   const maxR = Math.min(canvas.width, canvas.height) * 0.3;
 
   const dots = [];
-  const totalDots = 400;
-  for(let i = 0; i < totalDots; i++){
+  for(let i = 0; i < 400; i++){
     const angle = Math.random() * Math.PI * 2;
     const radius = Math.sqrt(Math.random()) * maxR;
     dots.push({
-      x: cx + Math.cos(angle) * radius,
-      y: cy + Math.sin(angle) * radius,
       targetX: cx + Math.cos(angle) * radius,
       targetY: cy + Math.sin(angle) * radius,
       startX: Math.random() * canvas.width,
       startY: Math.random() * canvas.height,
       size: 1.5 + Math.random() * 2.5,
-      color: ['#d9bd80','#f4d995','#e2a7a6','#fff','#b9a2d7'][Math.floor(Math.random()*5)],
-      progress: 0
+      color: ['#d9bd80','#f4d995','#e2a7a6','#fff','#b9a2d7'][Math.floor(Math.random()*5)]
     });
   }
 
@@ -360,7 +300,6 @@ function triggerPhotoReveal(){
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     dots.forEach(d => {
-      d.progress = eased;
       const x = d.startX + (d.targetX - d.startX) * eased;
       const y = d.startY + (d.targetY - d.startY) * eased;
       ctx.beginPath();
