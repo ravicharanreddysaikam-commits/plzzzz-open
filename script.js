@@ -396,11 +396,26 @@ $('#cutBtn').addEventListener('click', () => {
 // ===== BOOK =====
 let page = 1;
 const captions = [
+  'Once upon a little time… 🌸 A little smile, a lifetime of memories. ❤️',
+  'A little bundle of innocence… 🥹 The sweetest beginning of a beautiful journey. 🤍',
+  'Tiny memories, endless stories… The days when happiness was this simple. 🥹',
+  'A day to remember.',
+  'A beautiful piece of you.',
+  'Azhagula konjam over-u… scene-la naan dhaan hero-u! 😂❤️',
+  'Paakka innocent-u… aana aal-u romba dangerous-u! 😜',
+  'One more page of your story.',
+  'Indha kutty ponnu kitta dhaan ivlo stories irukka!',
+  'Avalukku style solli tharanuma? Born with it! ❤️',
   'A little moment, a forever memory.',
   'A smile worth saving.',
   'One more page of your story.',
   'A day to remember.',
-  'A beautiful piece of you.'
+  'Superman maadhiri parandu po… un career-la jeyichu kaattu! 🚀',
+  'POV: Gold medal loading… but the pose is already here! 🏆',
+  'Sirippum, sandhoshamum… namma friendship-um! 🥹',
+  'My favourite person to annoy, and one of my favourite one forever! 😂❤️',
+  'People to remember in Sriher cuetics fam ❤️',
+  'A beautiful piece of you; hope you have more and more memories and achievements ahead'
 ];
 
 function showPage(){
