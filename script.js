@@ -547,7 +547,7 @@ $('#soundToggle').addEventListener('click', async () => {
   if (!audio) {
     audio = new Audio('assets/audio/ambient.mp3');
     audio.loop = true;
-    audio.volume = .32;
+    audio.volume = .60;
   }
   try {
     if (!playing) {
