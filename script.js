@@ -543,11 +543,35 @@ $('#restart').addEventListener('click', () => {
 
 // ===== AUDIO =====
 let audio = null, playing = false;
+
+// Auto audio on first click
+let audioStarted = false;
+document.addEventListener('click', function startAudio() {
+  if (audioStarted) return;
+  audioStarted = true;
+  
+  if (!audio) {
+    audio = new Audio('assets/audio/ambient.mp3');
+    audio.loop = true;
+    audio.volume = .32;
+  }
+  
+  audio.play().then(() => {
+    playing = true;
+    $('#soundToggle span').textContent = 'Sound on';
+  }).catch(e => {
+    console.log('Audio error:', e);
+  });
+  
+  document.removeEventListener('click', startAudio);
+});
+
+// Sound toggle button
 $('#soundToggle').addEventListener('click', async () => {
   if (!audio) {
     audio = new Audio('assets/audio/ambient.mp3');
     audio.loop = true;
-    audio.volume = .60;
+    audio.volume = .32;
   }
   try {
     if (!playing) {
@@ -558,6 +582,6 @@ $('#soundToggle').addEventListener('click', async () => {
       $('#soundToggle span').textContent = 'Sound off';
     }
   } catch(e) {
-    $('#soundToggle span').textContent = 'play ambient.mp3';
+    $('#soundToggle span').textContent = 'Add ambient.mp3';
   }
 });
