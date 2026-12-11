@@ -558,6 +558,6 @@ $('#soundToggle').addEventListener('click', async () => {
       $('#soundToggle span').textContent = 'Sound off';
     }
   } catch(e) {
-    $('#soundToggle span').textContent = 'Add ambient.mp3';
+    $('#soundToggle span').textContent = 'play ambient.mp3';
   }
 });
